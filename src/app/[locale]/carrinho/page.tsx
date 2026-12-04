@@ -79,9 +79,9 @@ export default async function CartPage({ params }: { params: Promise<{ locale: L
         <aside className="card flex max-w-[380px] flex-[1_1_300px] flex-col gap-3.5 p-6">
           <h2 className="text-lg font-semibold">{t('summary')}</h2>
           <div className="flex justify-between"><span>{t('products')} ({count})</span><span>{kz(total)}</span></div>
-          <div className="flex justify-between"><span>{t('ship')}</span><span className="font-semibold text-ei-green">{t('free')}</span></div>
-          <div className="flex justify-between border-t border-neutral-100 pt-3.5 text-xl font-semibold"><span>{t('total')}</span><span>{kz(total)}</span></div>
-          <button className="btn-primary" disabled={items.length === 0}>{t('checkout')}</button>
+          <div className="flex justify-between"><span>{t('ship')}</span><span className="text-sm text-neutral-600">{t('free')}</span></div>
+          <div className="flex justify-between border-t border-neutral-100 pt-3.5 text-xl font-semibold"><span>{t('products')}</span><span>{kz(total)}</span></div>
+          {items.length > 0 ? <Link href="/checkout" className="btn-primary">{t('checkout')}</Link> : <button className="btn-primary" disabled>{t('checkout')}</button>}
         </aside>
       </main>
     </>

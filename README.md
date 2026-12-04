@@ -56,3 +56,27 @@ insert into public.admins (user_id) select id from auth.users where email = 'seu
 - Painel do vendedor: responder perguntas, editar anúncio, métricas.
 - Lista oficial dos 326 municípios (hoje o município é texto livre) e envio de e-mail ao vendedor quando a análise termina.
 - Imagens atuais de demonstração são ilustrações próprias em `public/img/`.
+
+## Pedidos, pagamentos e repasses (ADR-001)
+
+Modelo: comissão por venda, inscrição grátis. O cliente paga **uma vez ao Ei** (AppyPay); o Ei fica com a comissão e o frete e repassa o resto a cada loja depois de o motoqueiro Ei recolher o pedido.
+
+| Tabela | Função |
+|---|---|
+| `platform_settings` | comissão padrão (10%, exemplo), taxa de inscrição (0), frete moto/carro, entrega grátis a partir de Kz 300.000, prazo de pagamento |
+| `orders` / `order_items` | pedido do cliente (número `EI-10001`), subtotal + frete = total |
+| `order_sellers` | sub-pedido por loja: comissão, valor líquido, estado (pago → pronto → recolhido → entregue) |
+| `payments` / `payment_events` | cobranças AppyPay (GPO / referência) e log idempotente do webhook |
+| `payouts` / `ledger_entries` | repasses às lojas (IBAN congelado) e razão contabilístico |
+
+Fluxo:
+1. `rpc('create_order')` cria o pedido a partir do carrinho, valida stock e preços, calcula frete e comissão e reserva o stock.
+2. `POST /api/payments/start` cria a cobrança na AppyPay (GPO assíncrono, referência síncrona).
+3. A AppyPay chama `POST /api/webhooks/appypay?token=…`; a cobrança é relida na AppyPay e `payment_succeeded` marca o pedido pago e lança o razão.
+4. A loja marca **pronto** (`/vender/vendas`); a operação marca **recolhido/entregue** (`/admin/pedidos`).
+5. `/admin/repasses` gera os repasses dos pedidos recolhidos e regista a referência da transferência.
+6. `pg_cron` expira pedidos não pagos a cada 10 min e devolve o stock.
+
+App móvel: usa as mesmas RPCs e as rotas `/api/payments/*` com `Authorization: Bearer <jwt>`.
+
+Por confirmar com a AppyPay: endpoint `GET /charges/{id}` usado para validar o webhook, split/sub-merchants e prazos de liquidação.

@@ -85,7 +85,7 @@ export default async function NewListing({ params, searchParams }: { params: Pro
                 </label>
               ))}
             </fieldset>
-            <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="free_shipping" className="accent-ei-blue" /> {t('freeShip')}</label>
+            <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="bulky" className="accent-ei-blue" /> {t('bulky')}</label>
             <fieldset className="flex flex-wrap gap-3">
               <legend className="mb-2 text-sm font-semibold">{t('type')}</legend>
               {(['classic', 'premium'] as const).map((m) => (

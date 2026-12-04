@@ -167,7 +167,7 @@ export async function createProduct(formData: FormData) {
       sku: str(formData, 'sku', 60) || null,
       listing_type: formData.get('listing_type') === 'premium' ? 'premium' : 'classic',
       shipping_mode: formData.get('shipping_mode') === 'arrange' ? 'arrange' : 'ei',
-      free_shipping: formData.get('free_shipping') === 'on',
+      bulky: formData.get('bulky') === 'on',
       status,
     })
     .select('id')
