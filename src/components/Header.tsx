@@ -1,0 +1,65 @@
+import { getLocale, getTranslations } from 'next-intl/server';
+import { Suspense } from 'react';
+import { Link } from '@/i18n/routing';
+import { createClient } from '@/lib/supabase/server';
+import { LangSwitch } from './LangSwitch';
+import { signOut } from '@/app/[locale]/(auth)/actions';
+
+export async function Header({ query = '' }: { query?: string }) {
+  const t = await getTranslations('header');
+  const locale = await getLocale();
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+
+  let cartCount = 0;
+  if (user) {
+    const { data } = await supabase.from('cart_items').select('qty');
+    cartCount = (data ?? []).reduce((a, r) => a + (r.qty as number), 0);
+  }
+
+  return (
+    <header className="bg-ei-yellow px-6 pb-2 pt-2.5">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-2">
+        <div className="flex flex-wrap items-center gap-5">
+          <Link href="/" aria-label="Ei" className="no-underline">
+            <span className="rounded-xl bg-ei-navy px-3 font-['Space_Grotesk',sans-serif] text-[28px] font-bold leading-[42px] tracking-tight text-ei-yellow">Ei</span>
+          </Link>
+          <form action={`/${locale}/busca`} role="search" className="flex min-h-10 flex-[1_1_420px] overflow-hidden rounded bg-white shadow-sm">
+            <label htmlFor="q" className="sr-only">{t('search')}</label>
+            <input id="q" name="q" defaultValue={query} placeholder={t('search')} className="min-w-0 flex-1 px-3.5 text-[15px] outline-none" />
+            <button type="submit" aria-label={t('searchBtn')} className="flex w-12 items-center justify-center border-l border-neutral-200 text-neutral-500">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+            </button>
+          </form>
+          <Suspense><LangSwitch /></Suspense>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-3 text-sm [&_a]:text-ei-ink">
+          <span className="flex flex-col leading-tight"><span className="text-xs text-neutral-600">{t('sendTo')}</span><span>Luanda</span></span>
+          <nav aria-label="Menu" className="flex flex-wrap gap-4">
+            <Link href="/busca">{t('cats')}</Link>
+            <Link href="/busca?sort=low">{t('deals')}</Link>
+            <Link href="/vender">{t('sell')}</Link>
+            <Link href="/busca">{t('help')}</Link>
+          </nav>
+          <div className="flex items-center gap-4">
+            {user ? (
+              <>
+                <Link href="/vender/anuncios">{t('myListings')}</Link>
+                <form action={signOut}><button type="submit" className="text-sm text-ei-ink">{t('logout')}</button></form>
+              </>
+            ) : (
+              <>
+                <Link href="/cadastro">{t('signup')}</Link>
+                <Link href="/entrar">{t('login')}</Link>
+              </>
+            )}
+            <Link href="/carrinho" aria-label={`${t('cart')} (${cartCount})`} className="flex items-center gap-0.5">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 4h2l2.4 11h11L21 7H6.2" /><circle cx="9" cy="20" r="1.5" /><circle cx="18" cy="20" r="1.5" /></svg>
+              {cartCount > 0 && <span className="rounded-full bg-ei-blue px-1.5 text-xs font-bold text-white">{cartCount}</span>}
+            </Link>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}
