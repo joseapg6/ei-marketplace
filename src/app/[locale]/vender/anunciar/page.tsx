@@ -17,13 +17,13 @@ export default async function NewListing({ params, searchParams }: { params: Pro
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect({ href: '/entrar?next=/vender/anunciar', locale });
-  const { data: seller } = await supabase.from('sellers').select('id').eq('user_id', user!.id).maybeSingle();
+  const { data: seller } = await supabase.from('sellers').select('id,status').eq('user_id', user!.id).maybeSingle();
   const { data: cats } = await supabase.from('categories').select('id,name_pt,name_zh').order('position');
 
   if (!seller) {
     return (
       <>
-        <Header />
+        <Header variant="simple" />
         <main className="mx-auto w-full max-w-[860px] px-6 py-10">
           <div className="card flex flex-wrap items-center justify-between gap-3 p-6"><span>{t('needSeller')}</span><Link href="/vender" className="btn-primary">{t('create')}</Link></div>
         </main>
@@ -34,11 +34,12 @@ export default async function NewListing({ params, searchParams }: { params: Pro
   const section = 'card flex flex-col gap-4 p-6';
   return (
     <>
-      <Header />
+      <Header variant="simple" />
       <main className="mx-auto flex w-full max-w-[900px] flex-col gap-4 px-6 pb-14 pt-9">
         <h1 className="text-center text-[28px] font-semibold">✦ {t('newTitle')}</h1>
         <form action={createProduct} encType="multipart/form-data" className="flex flex-col gap-4">
           {e && <p role="alert" className="rounded bg-red-50 px-3 py-2 text-sm text-red-700">{ta('error')}</p>}
+          {seller.status !== 'active' && <p role="status" className="rounded bg-[#FFF3B0] px-3 py-2 text-sm text-[#6B5600]">{t('draftOnly')}</p>}
           <section className={section}>
             <label className="field">{t('titlePt')}<input name="title_pt" required minLength={5} maxLength={160} /></label>
             <label className="field">{t('titleZh')}<input name="title_zh" maxLength={160} lang="zh" /></label>

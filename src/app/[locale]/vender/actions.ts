@@ -4,58 +4,138 @@ import { revalidatePath } from 'next/cache';
 import { getLocale } from 'next-intl/server';
 import { redirect } from '@/i18n/routing';
 import { createClient } from '@/lib/supabase/server';
-import { PROVINCES } from '@/lib/angola';
-
+import { BANKS, BI_REGEX, IBAN_REGEX, NIF_REGEX, PROVINCE_NAMES, normalizeIban, normalizeNif, type DocType, type SellerKind } from '@/lib/angola';
 
 const str = (f: FormData, k: string, max = 200) => String(f.get(k) ?? '').trim().slice(0, max);
 const num = (f: FormData, k: string) => {
   const v = String(f.get(k) ?? '').replace(/[^\d.,]/g, '').replace(/\./g, '').replace(',', '.');
   return v === '' ? null : Number(v);
 };
+const DOC_TYPES: DocType[] = ['bi', 'nif_proof', 'commercial_registry', 'commercial_license', 'statutes', 'iban_proof', 'other'];
+const DOC_MIME = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'];
 
-async function requireUser() {
+async function requireUser(next = '/vender') {
   const locale = await getLocale();
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect({ href: '/entrar?next=/vender', locale });
+  if (!user) redirect({ href: `/entrar?next=${next}`, locale });
   return { supabase, user: user!, locale };
 }
 
-export async function createSeller(formData: FormData) {
+/** Creates or updates the seller (status stays draft/rejected) with Angolan business data. */
+export async function saveSeller(formData: FormData) {
   const { supabase, user, locale } = await requireUser();
-  const kind = str(formData, 'kind') === 'company' ? 'company' : 'individual';
+  const kindRaw = str(formData, 'kind');
+  const kind: SellerKind = kindRaw === 'company' || kindRaw === 'sole_trader' ? kindRaw : 'individual';
   const storeName = str(formData, 'store_name', 80);
+  const legalName = str(formData, 'legal_name', 160);
   const province = str(formData, 'province', 40);
-  if (storeName.length < 2 || !(PROVINCES as readonly string[]).includes(province) || formData.get('terms') !== 'on') {
-    redirect({ href: '/vender?e=1', locale });
+  const municipality = str(formData, 'municipality', 80);
+  const nif = normalizeNif(str(formData, 'nif', 20));
+  const repBi = normalizeNif(str(formData, 'legal_rep_bi', 20));
+  const ibanRaw = normalizeIban(str(formData, 'iban', 40));
+  const bankSel = str(formData, 'bank', 80);
+  const bank = bankSel === 'Outro' ? str(formData, 'bank_other', 80) : bankSel;
+  const phone = str(formData, 'phone', 30);
+
+  const valid =
+    storeName.length >= 2 && legalName.length >= 2 && PROVINCE_NAMES.includes(province) && municipality.length >= 2 &&
+    NIF_REGEX.test(nif) && phone.length >= 9 && IBAN_REGEX.test(ibanRaw) && (BANKS as readonly string[]).includes(bankSel) && bank.length >= 2 &&
+    (kind === 'individual' || (str(formData, 'legal_rep_name', 120).length >= 2 && BI_REGEX.test(repBi))) &&
+    formData.get('terms') === 'on';
+  if (!valid) redirect({ href: '/vender?edit=1&e=1', locale });
+
+  const { data: existing } = await supabase.from('sellers').select('id,status').eq('user_id', user.id).maybeSingle();
+  if (existing && !['draft', 'rejected'].includes(existing.status)) redirect({ href: '/vender/documentos', locale });
+
+  let sellerId = existing?.id as string | undefined;
+  if (sellerId) {
+    const { error } = await supabase.from('sellers').update({ kind, store_name: storeName, legal_name: legalName, province, municipality }).eq('id', sellerId);
+    if (error) { console.error('[saveSeller.update]', error.message); redirect({ href: '/vender?edit=1&e=1', locale }); }
+  } else {
+    const { data, error } = await supabase.from('sellers')
+      .insert({ user_id: user.id, kind, store_name: storeName, legal_name: legalName, province, municipality })
+      .select('id').single();
+    if (error || !data) { console.error('[saveSeller.insert]', error?.message); redirect({ href: '/vender?e=1', locale }); }
+    sellerId = data!.id;
   }
-  const { data: seller, error } = await supabase
-    .from('sellers')
-    .insert({ user_id: user.id, kind, store_name: storeName, province, municipality: str(formData, 'municipality', 80) || null })
-    .select('id')
-    .single();
-  if (error || !seller) {
-    console.error('[createSeller]', error?.message);
-    redirect({ href: '/vender?e=1', locale });
-  }
-  const iban = str(formData, 'iban', 40).toUpperCase();
-  const { error: privErr } = await supabase.from('seller_private').insert({
-    seller_id: seller!.id,
-    nif: str(formData, 'nif', 30) || null,
-    phone: str(formData, 'phone', 30) || null,
+
+  const priv = {
+    seller_id: sellerId!,
+    nif,
+    phone,
     email: str(formData, 'email', 120) || null,
     address: str(formData, 'address', 200) || null,
-    bank_name: str(formData, 'bank', 80) || null,
-    iban: iban || null,
-    account_holder: str(formData, 'holder', 120) || null,
-  });
-  if (privErr) console.error('[createSeller.private]', privErr.message);
-  redirect({ href: '/vender/anunciar', locale });
+    landmark: str(formData, 'landmark', 120) || null,
+    municipality,
+    bank_name: bank,
+    iban: ibanRaw,
+    account_holder: str(formData, 'holder', 120) || legalName,
+    legal_rep_name: kind === 'individual' ? null : str(formData, 'legal_rep_name', 120),
+    legal_rep_bi: kind === 'individual' ? null : repBi,
+    commercial_registry_no: str(formData, 'commercial_registry_no', 60) || null,
+    business_activity: str(formData, 'business_activity', 120) || null,
+  };
+  const { error: privErr } = await supabase.from('seller_private').upsert(priv, { onConflict: 'seller_id' });
+  if (privErr) { console.error('[saveSeller.private]', privErr.message); redirect({ href: '/vender?edit=1&e=1', locale }); }
+
+  redirect({ href: '/vender/documentos', locale });
+}
+
+/** Uploads one document to the private bucket and records it. Replaces an existing one of the same type. */
+export async function uploadSellerDocument(formData: FormData) {
+  const { supabase, user, locale } = await requireUser('/vender/documentos');
+  const docType = str(formData, 'doc_type', 40) as DocType;
+  const file = formData.get('file');
+  if (!DOC_TYPES.includes(docType) || !(file instanceof File) || file.size === 0 || file.size > 10 * 1024 * 1024 || !DOC_MIME.includes(file.type)) {
+    redirect({ href: '/vender/documentos?e=file', locale });
+  }
+  const { data: seller } = await supabase.from('sellers').select('id,status').eq('user_id', user.id).maybeSingle();
+  if (!seller || !['draft', 'rejected'].includes(seller.status)) redirect({ href: '/vender/documentos', locale });
+
+  const f = file as File;
+  const ext = (f.name.split('.').pop() || 'pdf').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5) || 'pdf';
+  const path = `${user.id}/${docType}-${crypto.randomUUID()}.${ext}`;
+  const { error: upErr } = await supabase.storage.from('seller-documents').upload(path, f, { contentType: f.type, upsert: false });
+  if (upErr) { console.error('[uploadDoc]', upErr.message); redirect({ href: '/vender/documentos?e=file', locale }); }
+
+  if (docType !== 'other') {
+    const { data: old } = await supabase.from('seller_documents').select('id,storage_path').eq('seller_id', seller!.id).eq('doc_type', docType);
+    if (old?.length) {
+      await supabase.from('seller_documents').delete().in('id', old.map((o) => o.id));
+      await supabase.storage.from('seller-documents').remove(old.map((o) => o.storage_path));
+    }
+  }
+  const { error } = await supabase.from('seller_documents').insert({ seller_id: seller!.id, doc_type: docType, storage_path: path, original_name: f.name.slice(0, 160) });
+  if (error) console.error('[uploadDoc.insert]', error.message);
+  revalidatePath(`/${locale}/vender/documentos`);
+}
+
+export async function removeSellerDocument(formData: FormData) {
+  const { supabase, locale } = await requireUser('/vender/documentos');
+  const id = Number(formData.get('id'));
+  const { data: doc } = await supabase.from('seller_documents').select('id,storage_path').eq('id', id).maybeSingle();
+  if (doc) {
+    const { error } = await supabase.from('seller_documents').delete().eq('id', doc.id);
+    if (!error) await supabase.storage.from('seller-documents').remove([doc.storage_path]);
+  }
+  revalidatePath(`/${locale}/vender/documentos`);
+}
+
+/** draft|rejected -> pending_review. The database trigger re-checks NIF and required documents. */
+export async function submitForReview() {
+  const { supabase, user, locale } = await requireUser('/vender/documentos');
+  const { error } = await supabase.from('sellers').update({ status: 'pending_review' }).eq('user_id', user.id);
+  if (error) {
+    console.error('[submitForReview]', error.message);
+    redirect({ href: `/vender/documentos?e=${error.message.includes('documents_missing') ? 'docs' : '1'}`, locale });
+  }
+  revalidatePath(`/${locale}/vender/documentos`);
 }
 
 export async function createProduct(formData: FormData) {
-  const { supabase, user, locale } = await requireUser();
-  const { data: seller } = await supabase.from('sellers').select('id').eq('user_id', user.id).maybeSingle();
+  const { supabase, user, locale } = await requireUser('/vender/anunciar');
+  const { data: seller } = await supabase.from('sellers').select('id,status').eq('user_id', user.id).maybeSingle();
   if (!seller) redirect({ href: '/vender', locale });
 
   const price = num(formData, 'price');
@@ -64,14 +144,15 @@ export async function createProduct(formData: FormData) {
   const titlePt = str(formData, 'title_pt', 160);
   if (titlePt.length < 5 || price == null || !(price >= 0)) redirect({ href: '/vender/anunciar?e=1', locale });
 
-  const categoryId = Number(formData.get('category_id')) || null;
-  const status = formData.get('intent') === 'draft' ? 'draft' : 'active';
+  // Only approved sellers publish; everyone else saves drafts (also enforced by a DB trigger).
+  const wantsPublish = formData.get('intent') !== 'draft';
+  const status = wantsPublish && seller!.status === 'active' ? 'active' : 'draft';
 
   const { data: product, error } = await supabase
     .from('products')
     .insert({
       seller_id: seller!.id,
-      category_id: categoryId,
+      category_id: Number(formData.get('category_id')) || null,
       title_pt: titlePt,
       title_zh: str(formData, 'title_zh', 160) || null,
       description_pt: str(formData, 'description_pt', 5000) || null,
@@ -96,7 +177,6 @@ export async function createProduct(formData: FormData) {
     redirect({ href: '/vender/anunciar?e=1', locale });
   }
 
-  // Photos: stored under <user_id>/<product_id>/ so the storage policy can check ownership.
   const files = formData.getAll('photos').filter((f): f is File => f instanceof File && f.size > 0).slice(0, 10);
   let pos = 0;
   for (const file of files) {
@@ -114,7 +194,7 @@ export async function createProduct(formData: FormData) {
 }
 
 export async function setProductStatus(formData: FormData) {
-  const { supabase, locale } = await requireUser();
+  const { supabase, locale } = await requireUser('/vender/anuncios');
   const id = String(formData.get('id') ?? '');
   const status = formData.get('status') === 'paused' ? 'paused' : 'active';
   const { error } = await supabase.from('products').update({ status }).eq('id', id);

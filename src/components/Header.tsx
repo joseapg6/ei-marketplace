@@ -5,9 +5,28 @@ import { createClient } from '@/lib/supabase/server';
 import { LangSwitch } from './LangSwitch';
 import { signOut } from '@/app/[locale]/(auth)/actions';
 
-export async function Header({ query = '' }: { query?: string }) {
+export async function Header({ query = '', variant = 'full' }: { query?: string; variant?: 'full' | 'simple' }) {
   const t = await getTranslations('header');
   const locale = await getLocale();
+
+  // Pages without search (auth, seller onboarding, admin): logo centred, as in the design.
+  if (variant === 'simple') {
+    return (
+      <header className="bg-ei-yellow px-6 py-2.5">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4">
+          <span aria-hidden="true" />
+          <Link href="/" aria-label="Ei" className="no-underline">
+            <span className="rounded-xl bg-ei-navy px-3 font-['Space_Grotesk',sans-serif] text-[28px] font-bold leading-[42px] tracking-tight text-ei-yellow">Ei</span>
+          </Link>
+          <div className="flex items-center justify-end gap-4 text-sm [&_a]:text-ei-ink">
+            <Link href="/busca">{t('help')}</Link>
+            <Suspense><LangSwitch /></Suspense>
+          </div>
+        </div>
+      </header>
+    );
+  }
+
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 

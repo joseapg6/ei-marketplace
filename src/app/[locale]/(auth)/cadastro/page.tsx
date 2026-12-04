@@ -13,7 +13,7 @@ export default async function SignupPage({ params, searchParams }: { params: Pro
   const t = await getTranslations('auth');
   return (
     <>
-      <Header />
+      <Header variant="simple" />
       <main className="mx-auto flex w-full max-w-[1000px] flex-wrap items-start gap-8 px-6 pb-14 pt-10">
         <div className="flex flex-[1_1_280px] flex-col gap-3">
           <h1 className="text-[28px] font-semibold leading-tight">{t('signupTitle')}</h1>

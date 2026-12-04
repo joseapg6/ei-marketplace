@@ -13,7 +13,7 @@ export default async function LoginPage({ params, searchParams }: { params: Prom
   const t = await getTranslations('auth');
   return (
     <>
-      <Header />
+      <Header variant="simple" />
       <main className="mx-auto flex w-full max-w-[460px] flex-col gap-4 px-6 pb-14 pt-10">
         <h1 className="text-[28px] font-semibold">{t('loginTitle')}</h1>
         <form action={signIn} className="card flex flex-col gap-4 p-7">

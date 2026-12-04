@@ -5,7 +5,8 @@ Next.js 15 (App Router) + Supabase. Interface em português e chinês, preços e
 ## Funcionalidades (MVP)
 - **Comprador:** home com ofertas e categorias, busca com filtros (frete grátis, condição, ordenação, categoria), página de produto, carrinho, perguntas ao vendedor.
 - **Contas:** cadastro e login por e-mail (Supabase Auth), perfil criado automaticamente.
-- **Vendedor:** cadastro da loja (particular/empresa, NIF, província, IBAN), anunciar produto com fotos (Supabase Storage), painel "Meus anúncios" com pausar/ativar.
+- **Vendedor:** cadastro da loja com dados de Angola (particular, empresário em nome individual ou empresa; NIF obrigatório; 21 províncias da Lei 14/24; banco e IBAN), anexo de documentos (bucket privado) e **envio para análise**. Só lojas **aprovadas** publicam anúncios; antes disso, os anúncios ficam como rascunho.
+- **Admin:** `/pt/admin/vendedores` lista lojas em análise com dados e documentos (links temporários) para aprovar ou recusar com observações.
 - **i18n:** rotas `/pt` e `/zh` (next-intl). Títulos e descrições dos produtos têm campos PT e ZH.
 
 ## Rodar localmente
@@ -32,8 +33,26 @@ O app existente no schema `niela` não foi alterado.
 
 Fotos ficam no bucket público `product-images`, em `<user_id>/<product_id>/…` (a policy só deixa o dono gravar na própria pasta).
 
+## Aprovação de lojas
+Estados: `draft` → `pending_review` → `active` | `rejected` (→ reenvio). Regras garantidas no banco (triggers + RLS):
+- o vendedor não consegue se autoaprovar nem mudar `verified`;
+- só envia para análise com NIF válido e todos os documentos obrigatórios do seu tipo;
+- produto só fica `active` se a loja estiver aprovada; o catálogo público só mostra lojas aprovadas;
+- documentos ficam no bucket privado `seller-documents` (só o dono e admins leem).
+
+| Tipo | Documentos obrigatórios |
+|---|---|
+| Particular | BI, comprovativo de NIF, comprovativo de IBAN |
+| Empresário em nome individual | BI, comprovativo de NIF, certidão do registo comercial, comprovativo de IBAN |
+| Empresa | Comprovativo de NIF, certidão do registo comercial, alvará/licença comercial, BI do representante, comprovativo de IBAN |
+
+**Tornar alguém admin** (SQL Editor do Supabase):
+```sql
+insert into public.admins (user_id) select id from auth.users where email = 'seu-email@exemplo.com';
+```
+
 ## Pendências conhecidas
 - Checkout e criação de pedidos (RPC transacional com validação de estoque e preço) e integração de pagamento (Multicaixa / referência).
 - Painel do vendedor: responder perguntas, editar anúncio, métricas.
-- Moderação/aprovação de vendedores (`sellers.status`).
+- Lista oficial dos 326 municípios (hoje o município é texto livre) e envio de e-mail ao vendedor quando a análise termina.
 - Imagens atuais de demonstração são ilustrações próprias em `public/img/`.
