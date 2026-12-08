@@ -19,7 +19,7 @@ export function LangSwitch() {
   const [pending, startTransition] = useTransition();
 
   return (
-    <div role="group" aria-label={t('lang')} className="flex shrink-0 overflow-hidden rounded-md border border-ei-ink" aria-busy={pending}>
+    <div role="group" translate="no" aria-label={t('lang')} className="notranslate flex shrink-0 overflow-hidden rounded-md border border-ei-ink" aria-busy={pending}>
       {LOCALES.map((l) => {
         const active = l.code === locale;
         return (
@@ -35,7 +35,7 @@ export function LangSwitch() {
             }
             className={`min-h-9 min-w-11 px-2.5 text-[13px] font-semibold ${active ? 'bg-ei-ink text-white' : 'bg-white text-ei-ink'}`}
           >
-            {l.label}
+            <span lang={l.code === 'zh' ? 'zh-Hans' : 'pt'}>{l.label}</span>
           </button>
         );
       })}
