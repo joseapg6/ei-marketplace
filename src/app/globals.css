@@ -12,13 +12,17 @@
   --font-sans: Inter, "Noto Sans SC", system-ui, sans-serif;
 }
 
-body {
-  background: var(--color-ei-bg);
-  color: var(--color-ei-ink);
+/* Base and component styles live in layers so Tailwind utilities (hidden, text-*, sticky…) can override them. */
+@layer base {
+  body {
+    background: var(--color-ei-bg);
+    color: var(--color-ei-ink);
+  }
+  a { color: var(--color-ei-blue); }
+  a:hover { color: var(--color-ei-blue-dark); }
 }
 
-a { color: var(--color-ei-blue); }
-a:hover { color: var(--color-ei-blue-dark); }
+@layer components {
 
 .card { background: #fff; border-radius: 6px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
 .btn-primary { background: var(--color-ei-blue); color: #fff; border-radius: 6px; font-weight: 600; padding: 0.8rem 1.4rem; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
@@ -27,3 +31,4 @@ a:hover { color: var(--color-ei-blue-dark); }
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #4d4d4d; }
 .field input, .field select, .field textarea { border: 1px solid #bfbfbf; border-radius: 6px; padding: 0.7rem 0.8rem; font-size: 15px; color: #333; background: #fff; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--color-ei-blue); outline-offset: 0; }
+}
