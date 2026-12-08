@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import { discountPct, kz } from '@/lib/format';
 import type { ProductCard as P } from '@/lib/products';
+import { StarSmall } from '@/components/icons';
 
 export async function ProductCard({ p }: { p: P }) {
   const t = await getTranslations('common');
@@ -12,7 +13,7 @@ export async function ProductCard({ p }: { p: P }) {
       <img src={p.image} alt={p.title} className="aspect-square w-full bg-neutral-100 object-cover" loading="lazy" />
       <span className="flex flex-col gap-1 px-4 pb-4 pt-3.5">
         <span className="line-clamp-2 text-sm leading-snug">{p.title}</span>
-        {p.rating != null && <span className="text-xs text-neutral-600"><span className="text-ei-blue">★</span> {p.rating.toFixed(1)} | +{p.sold} {t('sold')}</span>}
+        {p.rating != null && <span className="text-xs text-neutral-600"><StarSmall /> {p.rating.toFixed(1)} | +{p.sold} {t('sold')}</span>}
         {off != null && <span className="text-xs text-neutral-500 line-through">{kz(p.oldPrice)}</span>}
         <span className="flex flex-wrap items-center gap-1.5">
           <span className="text-[22px]">{kz(p.price)}</span>

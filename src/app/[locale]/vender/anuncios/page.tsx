@@ -7,6 +7,7 @@ import { createClient } from '@/lib/supabase/server';
 import type { Locale } from '@/i18n/routing';
 import { setProductStatus } from '../actions';
 import { SellerStatus } from '../SellerStatus';
+import { IconArrowRight } from '@/components/icons';
 
 export const metadata = { title: 'Meus anúncios' };
 
@@ -43,7 +44,7 @@ export default async function MyListings({ params }: { params: Promise<{ locale:
           <span className="flex flex-wrap items-center gap-4 text-sm font-semibold"><Link href="/vender/vendas">Vendas</Link><Link href="/vender/perguntas">Perguntas</Link><Link href="/vender/repasses">Repasses</Link><Link href="/vender/anunciar" className="btn-primary">+ {t('newListing')}</Link></span>
         </div>
         {seller!.status !== 'active' && (
-          <div className="flex flex-col gap-2"><SellerStatus status={seller!.status} notes={seller!.review_notes} /><Link href="/vender/documentos" className="text-sm">{t('goDocs')} →</Link></div>
+          <div className="flex flex-col gap-2"><SellerStatus status={seller!.status} notes={seller!.review_notes} /><Link href="/vender/documentos" className="text-sm">{t('goDocs')} <IconArrowRight className="inline size-4 align-[-3px]" /></Link></div>
         )}
         <section className="card overflow-x-auto">
           {rows.length === 0 ? (

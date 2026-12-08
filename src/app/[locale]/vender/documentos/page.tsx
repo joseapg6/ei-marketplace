@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/server';
 import type { Locale } from '@/i18n/routing';
 import { removeSellerDocument, submitForReview, uploadSellerDocument } from '../actions';
 import { SellerStatus } from '../SellerStatus';
+import { IconCheck } from '@/components/icons';
 
 export const metadata = { title: 'Documentos da loja' };
 
@@ -54,7 +55,7 @@ export default async function SellerDocuments({ params, searchParams }: { params
                   <span className="font-semibold">{t(`doc_${type}` as 'doc_bi')} <span className={`text-xs ${req ? 'text-red-600' : 'text-neutral-500'}`}>{req ? t('docRequired') : t('docOptional')}</span></span>
                   {files.map((f) => (
                     <span key={f.id} className="flex items-center gap-2 text-[13px] text-ei-green">
-                      ✓ {f.original_name ?? type}
+                      <IconCheck className="inline size-4 align-[-3px] text-ei-green" /> {f.original_name ?? type}
                       {editable && (
                         <form action={removeSellerDocument}><input type="hidden" name="id" value={f.id} /><button className="text-xs text-ei-blue underline">{t('remove')}</button></form>
                       )}

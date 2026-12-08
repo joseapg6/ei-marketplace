@@ -5,6 +5,7 @@ import { ProductCard } from '@/components/ProductCard';
 import { getCardsByIds } from '@/lib/products';
 import { createClient } from '@/lib/supabase/server';
 import type { Locale } from '@/i18n/routing';
+import { StarSmall } from '@/components/icons';
 
 export default async function StorePage({ params }: { params: Promise<{ locale: Locale; id: string }> }) {
   const { locale, id } = await params;
@@ -27,7 +28,7 @@ export default async function StorePage({ params }: { params: Promise<{ locale: 
           <div className="flex flex-col gap-1">
             <h1 className="text-2xl font-semibold">{s.store_name}</h1>
             <span className="text-sm text-neutral-600">{s.province} · {t('since', { date: since })}{s.verified ? ` · ${t('verified')}` : ''}</span>
-            {s.rating != null && <span className="text-sm"><span className="text-ei-blue">★</span> {Number(s.rating).toFixed(1)} · {tr('count', { count: s.review_count })}</span>}
+            {s.rating != null && <span className="text-sm"><StarSmall /> {Number(s.rating).toFixed(1)} · {tr('count', { count: s.review_count })}</span>}
           </div>
         </section>
         <h2 className="text-xl font-semibold">{t('products')}</h2>

@@ -4,6 +4,7 @@ import { redirect } from '@/i18n/routing';
 import { Header } from '@/components/Header';
 import { createClient } from '@/lib/supabase/server';
 import type { Locale } from '@/i18n/routing';
+import { IconExternal } from '@/components/icons';
 
 export const metadata = { title: 'Aprovação de lojas' };
 
@@ -76,7 +77,7 @@ export default async function AdminSellers({ params }: { params: Promise<{ local
             </dl>
             <ul className="flex flex-wrap gap-2 text-sm">
               {p.seller_documents.map((d) => (
-                <li key={d.id}><a href={signed.get(d.storage_path) ?? '#'} target="_blank" rel="noopener noreferrer" className="btn-soft !min-h-9 !px-3 !py-1.5">{ts(`doc_${d.doc_type}` as 'doc_bi')} ↗</a></li>
+                <li key={d.id}><a href={signed.get(d.storage_path) ?? '#'} target="_blank" rel="noopener noreferrer" className="btn-soft !min-h-9 !px-3 !py-1.5">{ts(`doc_${d.doc_type}` as 'doc_bi')} <IconExternal /></a></li>
               ))}
             </ul>
             <form action={review} className="flex flex-col gap-2">

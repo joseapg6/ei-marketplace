@@ -67,7 +67,7 @@ export async function Header({ query = '', variant = 'full' }: { query?: string;
             <Link href="/vender">{t('sell')}</Link>
             <Link href="/busca">{t('help')}</Link>
           </nav>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             {user ? (
               <>
                 <Link href="/conta">{t('account')}</Link>

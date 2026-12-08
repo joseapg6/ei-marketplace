@@ -6,6 +6,7 @@ import { Header } from '@/components/Header';
 import { kz } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
 import type { Locale } from '@/i18n/routing';
+import { IconArrowLeft } from '@/components/icons';
 
 export const metadata = { title: 'Pedido' };
 
@@ -65,7 +66,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ locale
     <>
       <Header />
       <main className="mx-auto flex w-full max-w-[1000px] flex-col gap-4 px-6 pb-14 pt-6">
-        <Link href="/pedidos" className="text-sm">← {t('back')}</Link>
+        <Link href="/pedidos" className="text-sm"><IconArrowLeft className="inline size-4 align-[-3px]" /> {t('back')}</Link>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl font-semibold">{t('title', { number: o.number })}</h1>
           <span className="rounded-full bg-neutral-100 px-3 py-1 text-sm font-semibold">{to(`status.${o.status}`)}</span>
@@ -119,7 +120,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ locale
                         <input type="hidden" name="product_id" value={i.product_id} />
                         <input type="hidden" name="seller_id" value={i.seller_id} />
                         <label className="field">{tr('rating')}
-                          <select name="rating" defaultValue="5">{[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{'★'.repeat(n)} ({n})</option>)}</select>
+                          <select name="rating" defaultValue="5">{[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n}/5</option>)}</select>
                         </label>
                         <label className="field min-w-0 flex-1">{tr('comment')}<input name="comment" maxLength={1000} /></label>
                         <button className="btn-primary">{tr('send')}</button>

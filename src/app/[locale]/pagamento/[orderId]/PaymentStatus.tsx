@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { kz } from '@/lib/format';
 import type { PaymentView } from '@/lib/payments';
+import { IconCheck } from '@/components/icons';
 
 export function PaymentStatus({ initial }: { initial: PaymentView }) {
   const t = useTranslations('payment');
@@ -39,7 +40,7 @@ export function PaymentStatus({ initial }: { initial: PaymentView }) {
 
       {v.orderStatus === 'paid' || v.orderStatus === 'delivered' ? (
         <>
-          <span className="flex size-16 items-center justify-center rounded-full bg-ei-green text-3xl text-white" aria-hidden="true">✓</span>
+          <span className="flex size-16 items-center justify-center rounded-full bg-ei-green text-white" aria-hidden="true"><IconCheck className="size-9" /></span>
           <p className="text-xl font-semibold">{t('paid')}</p>
           <p className="text-neutral-600">{t('paidD')}</p>
           <Link href="/pedidos" className="btn-primary">{t('myOrders')}</Link>

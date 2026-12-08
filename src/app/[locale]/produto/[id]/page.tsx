@@ -7,6 +7,7 @@ import { getProduct } from '@/lib/products';
 import { createClient } from '@/lib/supabase/server';
 import type { Locale } from '@/i18n/routing';
 import { addToCart, askQuestion, toggleFavorite } from './actions';
+import { IconReply, Stars } from '@/components/icons';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale; id: string }> }) {
   const { locale, id } = await params;
@@ -40,7 +41,6 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const isFav = Boolean(fav);
   const revs = reviews ?? [];
   const avg = revs.length ? revs.reduce((a, r) => a + r.rating, 0) / revs.length : null;
-  const stars = (n: number) => '★★★★★'.slice(0, Math.round(n)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(n));
 
   return (
     <>
@@ -66,7 +66,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
           <div className="flex flex-[1_1_320px] flex-col gap-2.5">
             <span className="text-[13px] text-neutral-600">{tc(p.condition)} | +{p.sold} {tc('sold')}</span>
             <h1 className="text-[22px] font-semibold leading-snug">{p.title}</h1>
-            {p.rating != null && <span className="text-[13px] text-neutral-600">{p.rating.toFixed(1)} <span className="text-ei-blue">★★★★★</span></span>}
+            {p.rating != null && <span className="text-[13px] text-neutral-600">{p.rating.toFixed(1)} <Stars value={p.rating} className="size-3.5" /></span>}
             {off != null && <span className="text-sm text-neutral-500 line-through">{kz(p.oldPrice)}</span>}
             <span className="flex items-center gap-2"><span className="text-[34px]">{kz(p.price)}</span>{off != null && <span className="text-base font-semibold text-ei-green">{off}% {tc('off')}</span>}</span>
             {(p.brand || p.model || p.color) && (
@@ -115,10 +115,10 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
           <h2 className="mt-3 text-[22px] font-medium">{tr('title')}</h2>
           {avg == null ? <p className="text-sm text-neutral-600">{tr('none')}</p> : (
             <div className="flex flex-col gap-3">
-              <p className="flex items-center gap-3"><span className="text-4xl font-semibold">{avg.toFixed(1)}</span><span className="text-ei-blue" aria-label={tr('stars', { n: avg.toFixed(1) })}>{stars(avg)}</span><span className="text-sm text-neutral-600">{tr('count', { count: revs.length })}</span></p>
+              <p className="flex items-center gap-3"><span className="text-4xl font-semibold">{avg.toFixed(1)}</span><Stars value={avg} className="size-5" label={tr('stars', { n: avg.toFixed(1) })} /><span className="text-sm text-neutral-600">{tr('count', { count: revs.length })}</span></p>
               <ul className="flex flex-col gap-3">
                 {revs.map((r) => (
-                  <li key={r.id} className="border-t border-neutral-100 pt-3 text-sm"><span className="text-ei-blue" aria-label={tr('stars', { n: r.rating })}>{stars(r.rating)}</span>{r.comment && <p className="mt-1 text-neutral-700">{r.comment}</p>}</li>
+                  <li key={r.id} className="border-t border-neutral-100 pt-3 text-sm"><Stars value={r.rating} label={tr('stars', { n: r.rating })} />{r.comment && <p className="mt-1 text-neutral-700">{r.comment}</p>}</li>
                 ))}
               </ul>
             </div>
@@ -136,7 +136,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
           )}
           <ul className="flex flex-col gap-3">
             {(questions ?? []).map((q) => (
-              <li key={q.id} className="text-sm"><p>{q.question}</p>{q.answer && <p className="pl-4 text-neutral-600">↳ {q.answer}</p>}</li>
+              <li key={q.id} className="text-sm"><p>{q.question}</p>{q.answer && <p className="flex gap-1 pl-2 text-neutral-600"><IconReply className="mt-0.5 size-4 shrink-0" />{q.answer}</p>}</li>
             ))}
           </ul>
         </section>

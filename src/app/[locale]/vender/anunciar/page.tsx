@@ -37,7 +37,7 @@ export default async function NewListing({ params, searchParams }: { params: Pro
     <>
       <Header variant="simple" />
       <main className="mx-auto flex w-full max-w-[900px] flex-col gap-4 px-6 pb-14 pt-9">
-        <h1 className="text-center text-[28px] font-semibold">✦ {t('newTitle')}</h1>
+        <h1 className="text-center text-[28px] font-semibold">{t('newTitle')}</h1>
         <form action={createProduct} encType="multipart/form-data" className="flex flex-col gap-4">
           {e && <p role="alert" className="rounded bg-red-50 px-3 py-2 text-sm text-red-700">{ta('error')}</p>}
           {seller.status !== 'active' && <p role="status" className="rounded bg-[#FFF3B0] px-3 py-2 text-sm text-[#6B5600]">{t('draftOnly')}</p>}

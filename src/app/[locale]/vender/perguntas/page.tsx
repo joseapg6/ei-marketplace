@@ -4,6 +4,7 @@ import { Link, redirect } from '@/i18n/routing';
 import { Header } from '@/components/Header';
 import { createClient } from '@/lib/supabase/server';
 import type { Locale } from '@/i18n/routing';
+import { IconReply } from '@/components/icons';
 
 export const metadata = { title: 'Perguntas' };
 
@@ -55,7 +56,7 @@ export default async function SellerQuestions({ params }: { params: Promise<{ lo
         {done.length > 0 && (
           <section className="card flex flex-col gap-3 p-5">
             <h2 className="font-semibold">{t('answered')}</h2>
-            {done.map((q) => <p key={q.id} className="border-t border-neutral-100 pt-3 text-sm"><span className="text-neutral-500">{title(q)}</span><br />{q.question}<br /><span className="text-neutral-600">↳ {q.answer}</span></p>)}
+            {done.map((q) => <p key={q.id} className="border-t border-neutral-100 pt-3 text-sm"><span className="text-neutral-500">{title(q)}</span><br />{q.question}<br /><span className="text-neutral-600"><IconReply className="mr-1 inline size-4 align-[-3px]" />{q.answer}</span></p>)}
           </section>
         )}
       </main>

@@ -5,6 +5,7 @@ import { Header } from '@/components/Header';
 import { createClient } from '@/lib/supabase/server';
 import type { Locale } from '@/i18n/routing';
 import { updateProduct } from '../../actions';
+import { IconArrowLeft } from '@/components/icons';
 
 export const metadata = { title: 'Editar anúncio' };
 
@@ -26,7 +27,7 @@ export default async function EditListing({ params, searchParams }: { params: Pr
     <>
       <Header variant="simple" />
       <main className="mx-auto flex w-full max-w-[800px] flex-col gap-4 px-6 pb-14 pt-6">
-        <Link href="/vender/anuncios" className="text-sm">← {t('listingsTitle')}</Link>
+        <Link href="/vender/anuncios" className="text-sm"><IconArrowLeft className="inline size-4 align-[-3px]" /> {t('listingsTitle')}</Link>
         <h1 className="text-2xl font-semibold">{te('title')}</h1>
         {e && <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-700">{t('formError')}</p>}
         <form action={updateProduct} className="card flex flex-col gap-4 p-6">
