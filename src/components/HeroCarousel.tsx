@@ -49,13 +49,13 @@ export function HeroCarousel({ slides, labels, preview = false }: { slides: Hero
       <div className="card relative grid overflow-hidden [grid-template-areas:'stack']">
         {slides.map((s, k) => (
           <div key={s.id} className="hero-slide flex flex-col-reverse [grid-area:stack] md:min-h-[340px] md:flex-row" data-active={k === i} aria-hidden={k !== i} role="group" aria-roledescription="slide" aria-label={`${k + 1} / ${n}`}>
-            <div className="flex flex-[1_1_46%] flex-col justify-center gap-3 px-6 pb-14 pt-5 md:px-12 md:py-10">
+            <div className="flex flex-col justify-center md:flex-[1_1_46%] gap-3 px-6 pb-14 pt-5 md:px-12 md:py-10">
               {s.badge && <span data-a="up" className="self-start rounded-full bg-ei-blue-soft px-3 py-1 text-xs font-bold text-ei-blue" style={css({ '--d': '.05s' })}>{s.badge}</span>}
               <h2 data-a="up" className="text-[28px] font-semibold leading-tight md:text-[40px]" style={css({ '--d': '.12s' })}>{s.title}</h2>
               {s.subtitle && <p data-a="up" className="max-w-[460px] text-neutral-600" style={css({ '--d': '.2s' })}>{s.subtitle}</p>}
               {s.cta && <div data-a="up" style={css({ '--d': '.28s' })} className="pt-1"><Link href={s.href} tabIndex={k === i ? 0 : -1} className="btn-primary">{s.cta}</Link></div>}
             </div>
-            <div className="relative h-[210px] flex-[1_1_54%] overflow-hidden bg-[#FFF7B8] md:h-auto">
+            <div className="relative h-[200px] flex-none overflow-hidden bg-[#FFF7B8] md:h-auto md:flex-[1_1_54%]">
               <Visual s={s} labels={labels} active={k === i} />
             </div>
           </div>
