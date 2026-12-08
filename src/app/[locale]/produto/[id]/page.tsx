@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import { Header } from '@/components/Header';
-import { discountPct, installment, kz } from '@/lib/format';
+import { discountPct, kz } from '@/lib/format';
 import { getProduct } from '@/lib/products';
 import { createClient } from '@/lib/supabase/server';
 import type { Locale } from '@/i18n/routing';
@@ -50,7 +50,6 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
             {p.rating != null && <span className="text-[13px] text-neutral-600">{p.rating.toFixed(1)} <span className="text-ei-blue">★★★★★</span></span>}
             {off != null && <span className="text-sm text-neutral-500 line-through">{kz(p.oldPrice)}</span>}
             <span className="flex items-center gap-2"><span className="text-[34px]">{kz(p.price)}</span>{off != null && <span className="text-base font-semibold text-ei-green">{off}% {tc('off')}</span>}</span>
-            {p.price >= 6000 && <span className="text-[15px] text-ei-green">{installment(p.price, 6)} {tc('noInterest')}</span>}
             {(p.brand || p.model || p.color) && (
               <ul className="mt-2 list-disc pl-5 text-sm leading-7">
                 {p.brand && <li>{p.brand}</li>}{p.model && <li>{p.model}</li>}{p.color && <li>{p.color}</li>}
@@ -59,7 +58,8 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
           </div>
 
           <aside className="flex max-w-[320px] flex-[1_1_280px] flex-col gap-2.5 self-start rounded-lg border border-neutral-200 p-4">
-            {p.freeShipping && <span className="font-semibold text-ei-green">{t('arrives')}</span>}
+            <span className="font-semibold text-ei-green">{p.bulky ? tc('shipCar') : tc('shipMoto')}</span>
+            <span className="text-[13px] text-neutral-600">{t('arrives')}</span>
             <span className="font-semibold">{p.stock > 0 ? t('stock') : t('outOfStock')}</span>
             <form action={addToCart} className="flex flex-col gap-2.5">
               <input type="hidden" name="productId" value={p.id} />

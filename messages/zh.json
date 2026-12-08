@@ -34,23 +34,25 @@
     "save": "保存",
     "continue": "继续",
     "back": "返回",
-    "required": "必填项"
+    "required": "必填项",
+    "shipMoto": "摩托配送 · Kz 7.000",
+    "shipCar": "汽车配送 · Kz 30.000（大件）"
   },
   "home": {
     "heroTag": "首次购物",
-    "heroTitle": "首单免运费，最高立减 40%",
-    "heroSub": "数百万件来自认证卖家的商品，全国配送。",
+    "heroTitle": "首单最高立减 40%",
+    "heroSub": "来自中国城和工厂的认证店铺商品，罗安达配送。",
     "heroCta": "查看优惠",
     "heroCta2": "注册账户",
     "deals": "优惠",
     "seeAll": "查看全部优惠",
     "cats": "分类",
     "trust1t": "选择支付方式",
-    "trust1d": "Multicaixa 卡、银行转账或付款参考号。",
-    "trust2t": "免运费",
-    "trust2d": "数百万件精选商品免运费。",
+    "trust1d": "Multicaixa Express 或付款参考号，即时确认。",
+    "trust2t": "罗安达配送",
+    "trust2d": "摩托 Kz 7.000 · 汽车 Kz 30.000 · 满 Kz 300.000 免运费。",
     "trust3t": "全程安全保障",
-    "trust3d": "不满意？30 天内免费退货。"
+    "trust3d": "认证店铺，NIF 及证件经 Ei 审核。"
   },
   "search": {
     "results": "{count, plural, =0 {没有结果} other {# 个结果}}",
@@ -67,17 +69,17 @@
   "product": {
     "back": "返回列表",
     "sellSame": "我也要卖",
-    "arrives": "明天免费送达",
+    "arrives": "满 Kz 300.000 免运费。",
     "stock": "有现货",
     "outOfStock": "缺货",
     "qty": "数量",
     "buyNow": "立即购买",
     "addCart": "加入购物车",
     "soldBy": "卖家",
-    "returnT": "免费退货。",
-    "returnD": "收货后 30 天内可退。",
-    "guarT": "购物保障。",
-    "guarD": "收到心仪商品，否则全额退款。",
+    "returnT": "退货。",
+    "returnD": "按 Ei 退货政策办理。",
+    "guarT": "付款有保障。",
+    "guarD": "通过 AppyPay 向 Ei 付款；Ei 取货后店铺才收到货款。",
     "desc": "商品描述",
     "noDesc": "卖家尚未添加描述。",
     "qa": "问答",
@@ -85,7 +87,7 @@
     "ask": "提问",
     "loginToAsk": "登录后即可提问。",
     "payTitle": "支付方式",
-    "pays": "Multicaixa 卡 · 银行转账 · 付款参考号"
+    "pays": "Multicaixa Express · 付款参考号"
   },
   "cart": {
     "title": "购物车",

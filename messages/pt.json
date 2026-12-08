@@ -34,23 +34,25 @@
     "save": "Salvar",
     "continue": "Continuar",
     "back": "Voltar",
-    "required": "Campo obrigatório"
+    "required": "Campo obrigatório",
+    "shipMoto": "Entrega de moto · Kz 7.000",
+    "shipCar": "Entrega de carro · Kz 30.000 (grande volume)"
   },
   "home": {
     "heroTag": "PRIMEIRA COMPRA",
-    "heroTitle": "Frete grátis e até 40% OFF na sua primeira compra",
-    "heroSub": "Milhões de produtos de vendedores verificados, com entrega em todo o país.",
+    "heroTitle": "Até 40% OFF na sua primeira compra",
+    "heroSub": "Produtos de lojas verificadas da Cidade da China e fábricas, com entrega em Luanda.",
     "heroCta": "Ver ofertas",
     "heroCta2": "Criar conta",
     "deals": "Ofertas",
     "seeAll": "Mostrar todas as ofertas",
     "cats": "Categorias",
     "trust1t": "Escolha como pagar",
-    "trust1d": "Cartão Multicaixa, transferência ou referência de pagamento.",
-    "trust2t": "Frete grátis",
-    "trust2d": "Em milhões de produtos selecionados.",
+    "trust1d": "Multicaixa Express ou referência de pagamento, confirmados na hora.",
+    "trust2t": "Entrega em Luanda",
+    "trust2d": "Moto Kz 7.000 · carro Kz 30.000 · grátis em compras a partir de Kz 300.000.",
     "trust3t": "Segurança, do início ao fim",
-    "trust3d": "Não gostou? Devolva grátis em até 30 dias."
+    "trust3d": "Lojas verificadas, com NIF e documentos analisados pelo Ei."
   },
   "search": {
     "results": "{count, plural, =0 {Nenhum resultado} one {# resultado} other {# resultados}}",
@@ -67,17 +69,17 @@
   "product": {
     "back": "Voltar à lista",
     "sellSame": "Vender um igual",
-    "arrives": "Chegará grátis amanhã",
+    "arrives": "Grátis em compras a partir de Kz 300.000.",
     "stock": "Estoque disponível",
     "outOfStock": "Sem estoque",
     "qty": "Quantidade",
     "buyNow": "Comprar agora",
     "addCart": "Adicionar ao carrinho",
     "soldBy": "Vendido por",
-    "returnT": "Devolução grátis.",
-    "returnD": "Você tem 30 dias a partir do recebimento.",
-    "guarT": "Compra Garantida.",
-    "guarD": "Receba o produto que está esperando ou devolvemos o dinheiro.",
+    "returnT": "Devoluções.",
+    "returnD": "Conforme a política de devoluções do Ei.",
+    "guarT": "Pagamento protegido.",
+    "guarD": "Paga ao Ei pela AppyPay; a loja só recebe depois de o Ei recolher o pedido.",
     "desc": "Descrição",
     "noDesc": "O vendedor ainda não adicionou uma descrição.",
     "qa": "Perguntas e respostas",
@@ -85,7 +87,7 @@
     "ask": "Perguntar",
     "loginToAsk": "Entre na sua conta para perguntar.",
     "payTitle": "Meios de pagamento",
-    "pays": "Cartão Multicaixa · Transferência bancária · Referência de pagamento"
+    "pays": "Multicaixa Express · Referência de pagamento"
   },
   "cart": {
     "title": "Carrinho",

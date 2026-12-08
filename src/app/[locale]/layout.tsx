@@ -8,7 +8,7 @@ import '../globals.css';
 
 export const metadata: Metadata = {
   title: { default: 'Ei — Compre e venda de tudo', template: '%s | Ei' },
-  description: 'Marketplace Ei: milhões de produtos com entrega em todo o país.',
+  description: 'Marketplace Ei: lojas verificadas da Cidade da China e fábricas, com entrega em Luanda.',
 };
 
 // Every page reads the user session (cookies), so render on demand.

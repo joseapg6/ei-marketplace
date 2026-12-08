@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
-import { discountPct, installment, kz } from '@/lib/format';
+import { discountPct, kz } from '@/lib/format';
 import type { ProductCard as P } from '@/lib/products';
 
 export async function ProductCard({ p }: { p: P }) {
@@ -18,8 +18,7 @@ export async function ProductCard({ p }: { p: P }) {
           <span className="text-[22px]">{kz(p.price)}</span>
           {off != null && <span className="rounded-sm bg-ei-green px-1.5 text-xs font-bold text-white">{off}% {t('off')}</span>}
         </span>
-        {p.price >= 6000 && <span className="text-[13px] text-ei-green">{installment(p.price, 6)} {t('noInterest')}</span>}
-        {p.freeShipping && <span className="self-start rounded bg-[#E6F7EE] px-1.5 py-0.5 text-xs font-semibold text-ei-green">{t('freeShip')}</span>}
+        <span className="text-xs text-neutral-600">{p.bulky ? t('shipCar') : t('shipMoto')}</span>
       </span>
     </Link>
   );

@@ -8,7 +8,7 @@ export type ProductCard = {
   price: number;
   oldPrice: number | null;
   image: string;
-  freeShipping: boolean;
+  bulky: boolean;
   condition: 'new' | 'used';
   sold: number;
   rating: number | null;
@@ -37,11 +37,11 @@ export function publicImageUrl(path: string): string {
 
 type Row = {
   id: string; title_pt: string; title_zh: string | null; price_kz: string | number; old_price_kz: string | number | null;
-  free_shipping: boolean; condition: 'new' | 'used'; sold_count: number; rating: string | number | null; stock: number;
+  bulky: boolean; condition: 'new' | 'used'; sold_count: number; rating: string | number | null; stock: number;
   product_images: { storage_path: string; position: number }[] | null;
 };
 
-const SELECT_CARD = 'id,title_pt,title_zh,price_kz,old_price_kz,free_shipping,condition,sold_count,rating,stock,product_images(storage_path,position)';
+const SELECT_CARD = 'id,title_pt,title_zh,price_kz,old_price_kz,bulky,condition,sold_count,rating,stock,product_images(storage_path,position)';
 
 function toCard(r: Row, locale: Locale): ProductCard {
   const imgs = (r.product_images ?? []).sort((a, b) => a.position - b.position);
@@ -51,7 +51,7 @@ function toCard(r: Row, locale: Locale): ProductCard {
     price: Number(r.price_kz),
     oldPrice: r.old_price_kz == null ? null : Number(r.old_price_kz),
     image: imgs[0] ? publicImageUrl(imgs[0].storage_path) : FALLBACK,
-    freeShipping: r.free_shipping,
+    bulky: r.bulky,
     condition: r.condition,
     sold: r.sold_count,
     rating: r.rating == null ? null : Number(r.rating),
@@ -79,7 +79,7 @@ export async function listActive(locale: Locale, limit = 12): Promise<ProductCar
 
 export async function searchProducts(
   locale: Locale,
-  opts: { q?: string; sort?: Sort; freeOnly?: boolean; condition?: 'new' | 'used'; category?: string; limit?: number },
+  opts: { q?: string; sort?: Sort; condition?: 'new' | 'used'; category?: string; limit?: number },
 ): Promise<ProductCard[]> {
   const supabase = await createClient();
   let query = supabase.from('products').select(SELECT_CARD).eq('status', 'active');
@@ -89,7 +89,6 @@ export async function searchProducts(
     const { data: cat } = await supabase.from('categories').select('id').eq('slug', opts.category).maybeSingle();
     if (cat) query = query.eq('category_id', cat.id);
   }
-  if (opts.freeOnly) query = query.eq('free_shipping', true);
   if (opts.condition) query = query.eq('condition', opts.condition);
   if (opts.sort === 'low') query = query.order('price_kz', { ascending: true });
   else if (opts.sort === 'high') query = query.order('price_kz', { ascending: false });
@@ -132,13 +131,13 @@ export async function getProduct(locale: Locale, id: string): Promise<ProductDet
   };
 }
 
-const DEMO: { pt: string; zh: string; old: number; price: number; img: string; sold: number }[] = [
+const DEMO: { pt: string; zh: string; old: number; price: number; img: string; sold: number; bulky?: boolean }[] = [
   { pt: 'Fone de ouvido Bluetooth com cancelamento de ruído', zh: '主动降噪蓝牙耳机', old: 59900, price: 24900, img: 'earbuds-black', sold: 5200 },
-  { pt: 'Smart TV 32" HD com Wi-Fi', zh: '32 英寸高清智能电视 Wi-Fi', old: 339000, price: 189000, img: 'tv', sold: 870 },
-  { pt: 'Aspirador de pó e água 1400W 20L', zh: '干湿两用吸尘器 1400W 20L', old: 125000, price: 69900, img: 'vacuum', sold: 1300 },
+  { pt: 'Smart TV 32" HD com Wi-Fi', zh: '32 英寸高清智能电视 Wi-Fi', old: 339000, price: 189000, img: 'tv', sold: 870 , bulky: true },
+  { pt: 'Aspirador de pó e água 1400W 20L', zh: '干湿两用吸尘器 1400W 20L', old: 125000, price: 69900, img: 'vacuum', sold: 1300 , bulky: true },
   { pt: 'Kit chaves combinadas 12 peças', zh: '组合扳手套装 12 件', old: 19900, price: 9900, img: 'wrenches', sold: 4100 },
   { pt: 'Tênis de corrida unissex', zh: '男女通用跑步鞋', old: 52000, price: 24900, img: 'sneaker', sold: 2600 },
-  { pt: 'Cadeira ergonômica com apoio para pés', zh: '人体工学椅（带脚托）', old: 104000, price: 79900, img: 'chair', sold: 640 },
+  { pt: 'Cadeira ergonômica com apoio para pés', zh: '人体工学椅（带脚托）', old: 104000, price: 79900, img: 'chair', sold: 640 , bulky: true },
   { pt: 'Headphone Bluetooth over-ear com 40h de bateria', zh: '头戴式蓝牙耳机 40 小时续航', old: 93500, price: 47900, img: 'headphone-black', sold: 980 },
   { pt: 'Fone esportivo sem fio para treinos', zh: '运动无线耳机', old: 102000, price: 59900, img: 'sport-black', sold: 1500 },
 ];
@@ -150,7 +149,7 @@ export function demoProducts(locale: Locale): ProductCard[] {
     price: d.price,
     oldPrice: d.old,
     image: `/img/${d.img}.svg`,
-    freeShipping: true,
+    bulky: d.bulky ?? false,
     condition: 'new',
     sold: d.sold,
     rating: 4.7,

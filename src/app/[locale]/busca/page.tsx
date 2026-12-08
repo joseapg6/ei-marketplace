@@ -16,10 +16,9 @@ export default async function SearchPage({ params, searchParams }: { params: Pro
   const tc = await getTranslations('common');
   const q = (sp.q ?? '').slice(0, 120);
   const sort: Sort = sp.sort === 'low' || sp.sort === 'high' ? sp.sort : 'relevant';
-  const freeOnly = sp.free === '1';
   const condition = sp.cond === 'new' || sp.cond === 'used' ? sp.cond : undefined;
   const cat = sp.cat && /^[a-z-]{2,40}$/.test(sp.cat) ? sp.cat : undefined;
-  const results = await searchProducts(locale, { q, sort, freeOnly, condition, category: cat });
+  const results = await searchProducts(locale, { q, sort, condition, category: cat });
 
   return (
     <>
@@ -32,10 +31,6 @@ export default async function SearchPage({ params, searchParams }: { params: Pro
             <h1 className="text-[26px] font-semibold capitalize">{q || t('relevant')}</h1>
             <span className="text-sm text-neutral-600">{t('results', { count: results.length })}</span>
           </div>
-          <label className="card flex min-h-12 items-center justify-between gap-3 px-3.5 text-sm font-semibold">
-            {t('freeOnly')}
-            <input type="checkbox" name="free" value="1" defaultChecked={freeOnly} className="size-5 accent-ei-blue" />
-          </label>
           <fieldset className="flex flex-col gap-2">
             <legend className="mb-1 font-semibold">{t('condition')}</legend>
             {(['', 'new', 'used'] as const).map((c) => (
