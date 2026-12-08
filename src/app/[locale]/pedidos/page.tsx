@@ -36,7 +36,7 @@ export default async function MyOrders({ params }: { params: Promise<{ locale: L
         {orders.map((o) => (
           <article key={o.id} className="card flex flex-col gap-3 p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-col"><span className="font-semibold">{t('order')} {o.number}</span><span className="text-[13px] text-neutral-500">{fmt.format(new Date(o.created_at))}</span></div>
+              <div className="flex flex-col"><Link href={`/pedidos/${o.id}`} className="font-semibold text-ei-ink">{t('order')} {o.number}</Link><span className="text-[13px] text-neutral-500">{fmt.format(new Date(o.created_at))}</span></div>
               <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${o.status === 'pending_payment' ? 'bg-orange-50 text-orange-700' : o.status === 'paid' || o.status === 'delivered' ? 'bg-green-50 text-ei-green' : 'bg-neutral-100 text-neutral-600'}`}>{t(`status.${o.status}`)}</span>
             </div>
             <ul className="flex flex-col gap-1 text-sm">
@@ -51,7 +51,7 @@ export default async function MyOrders({ params }: { params: Promise<{ locale: L
               <span>{t('total')}: <strong>{kz(o.total_kz)}</strong></span>
               {o.status === 'pending_payment'
                 ? <Link href={`/pagamento/${o.id}`} className="btn-primary">{t('pay')}</Link>
-                : <Link href={`/pagamento/${o.id}`} className="text-sm font-semibold">{t('details')}</Link>}
+                : <Link href={`/pedidos/${o.id}`} className="text-sm font-semibold">{t('details')}</Link>}
             </div>
           </article>
         ))}

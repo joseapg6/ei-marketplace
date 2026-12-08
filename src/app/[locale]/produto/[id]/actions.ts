@@ -26,7 +26,7 @@ export async function addToCart(formData: FormData) {
   if (error) console.error('[addToCart]', error.message);
 
   revalidatePath(`/${locale}/carrinho`);
-  if (goCheckout) redirect({ href: '/carrinho', locale });
+  if (goCheckout) redirect({ href: '/checkout', locale });
   revalidatePath(`/${locale}/produto/${productId}`);
 }
 
@@ -41,4 +41,17 @@ export async function askQuestion(formData: FormData) {
   const { error } = await supabase.from('questions').insert({ product_id: productId, asker_id: user!.id, question });
   if (error) console.error('[askQuestion]', error.message);
   revalidatePath(`/${locale}/produto/${productId}`);
+}
+
+export async function toggleFavorite(formData: FormData) {
+  const locale = await getLocale();
+  const productId = String(formData.get('productId') ?? '');
+  if (!UUID.test(productId)) return;
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect({ href: `/entrar?next=/produto/${productId}`, locale });
+  if (formData.get('on') === '1') await supabase.from('favorites').delete().eq('product_id', productId);
+  else await supabase.from('favorites').upsert({ user_id: user!.id, product_id: productId }, { onConflict: 'user_id,product_id' });
+  revalidatePath(`/${locale}/produto/${productId}`);
+  revalidatePath(`/${locale}/favoritos`);
 }

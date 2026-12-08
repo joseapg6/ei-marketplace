@@ -19,6 +19,7 @@ export default async function MyListings({ params }: { params: Promise<{ locale:
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('seller');
+  const te = await getTranslations('edit');
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect({ href: '/entrar?next=/vender/anuncios', locale });
@@ -39,7 +40,7 @@ export default async function MyListings({ params }: { params: Promise<{ locale:
       <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-4 px-6 pb-14 pt-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div><span className="text-[13px] text-neutral-600">{seller!.store_name}</span><h1 className="text-2xl font-semibold">{t('listingsTitle')}</h1></div>
-          <Link href="/vender/anunciar" className="btn-primary">+ {t('newListing')}</Link>
+          <span className="flex flex-wrap items-center gap-4 text-sm font-semibold"><Link href="/vender/vendas">Vendas</Link><Link href="/vender/perguntas">Perguntas</Link><Link href="/vender/repasses">Repasses</Link><Link href="/vender/anunciar" className="btn-primary">+ {t('newListing')}</Link></span>
         </div>
         {seller!.status !== 'active' && (
           <div className="flex flex-col gap-2"><SellerStatus status={seller!.status} notes={seller!.review_notes} /><Link href="/vender/documentos" className="text-sm">{t('goDocs')} →</Link></div>
@@ -67,7 +68,8 @@ export default async function MyListings({ params }: { params: Promise<{ locale:
                       <td className="whitespace-nowrap px-2">{kz(r.price_kz)}</td>
                       <td className="px-2">{r.stock}</td><td className="px-2">{r.visits}</td><td className="px-2">{r.sold_count}</td>
                       <td className="px-2"><span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${on ? 'bg-[#E6F7EE] text-ei-green' : 'bg-neutral-100 text-neutral-600'}`}>{label[r.status]}</span></td>
-                      <td className="px-4">
+                      <td className="flex items-center gap-2 px-4 py-3.5">
+                        <Link href={`/vender/anuncios/${r.id}`} className="rounded-md px-3 py-2 text-[13px] font-semibold">{te('edit')}</Link>
                         {(on || seller!.status === 'active') && <form action={setProductStatus}>
                           <input type="hidden" name="id" value={r.id} />
                           <input type="hidden" name="status" value={on ? 'paused' : 'active'} />

@@ -203,8 +203,34 @@ export async function createProduct(formData: FormData) {
 export async function setProductStatus(formData: FormData) {
   const { supabase, locale } = await requireUser('/vender/anuncios');
   const id = String(formData.get('id') ?? '');
-  const status = formData.get('status') === 'paused' ? 'paused' : 'active';
+  const statusRaw = formData.get('status');
+  const statusPatch = statusRaw ? { status: statusRaw === 'paused' ? 'paused' : 'active' } : {};
   const { error } = await supabase.from('products').update({ status }).eq('id', id);
   if (error) console.error('[setProductStatus]', error.message);
   revalidatePath(`/${locale}/vender/anuncios`);
+}
+
+export async function updateProduct(formData: FormData) {
+  const { supabase, locale } = await requireUser('/vender/anuncios');
+  const id = String(formData.get('id') ?? '');
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return;
+  const num = (k: string) => { const v = Number(String(formData.get(k) ?? '').replace(/[^\d.]/g, '')); return Number.isFinite(v) ? v : NaN; };
+  const price = num('price');
+  const oldRaw = String(formData.get('old_price') ?? '').trim();
+  const old = oldRaw ? num('old_price') : null;
+  const stock = Math.max(0, Math.floor(num('stock')));
+  const title = String(formData.get('title_pt') ?? '').trim().slice(0, 160);
+  if (!(price > 0) || title.length < 5 || Number.isNaN(stock) || (old != null && !(old > price))) redirect({ href: `/vender/anuncios/${id}?e=1`, locale });
+  const statusRaw = formData.get('status');
+  const statusPatch = statusRaw ? { status: statusRaw === 'paused' ? 'paused' : 'active' } : {};
+  const { error } = await supabase.from('products').update({
+    title_pt: title,
+    title_zh: String(formData.get('title_zh') ?? '').trim().slice(0, 160) || null,
+    description_pt: String(formData.get('description_pt') ?? '').trim().slice(0, 5000) || null,
+    description_zh: String(formData.get('description_zh') ?? '').trim().slice(0, 5000) || null,
+    price_kz: price, old_price_kz: old, stock, bulky: formData.get('bulky') === 'on', ...statusPatch,
+  }).eq('id', id);
+  if (error) { console.error('[updateProduct]', error.message); redirect({ href: `/vender/anuncios/${id}?e=1`, locale }); }
+  revalidatePath(`/${locale}/produto/${id}`);
+  redirect({ href: '/vender/anuncios?ok=1', locale });
 }

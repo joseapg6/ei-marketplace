@@ -17,7 +17,11 @@
     "logout": "退出",
     "cart": "购物车",
     "lang": "语言",
-    "photoSearch": "拍照搜索"
+    "photoSearch": "拍照搜索",
+    "notif": "通知",
+    "account": "我的账户",
+    "favorites": "收藏",
+    "questions": "提问"
   },
   "footer": {
     "terms": "条款与条件",
@@ -65,7 +69,9 @@
     "freeOnly": "免运费",
     "condition": "成色",
     "price": "价格",
-    "apply": "应用"
+    "apply": "应用",
+    "minPrice": "最低",
+    "maxPrice": "最高"
   },
   "product": {
     "back": "返回列表",
@@ -222,7 +228,8 @@
     "goDocs": "证件",
     "bulky": "大件商品（仅限汽车配送）",
     "photosIndexing": "正在为以图搜物处理图片…",
-    "photosReady": "图片已可用于以图搜物。"
+    "photosReady": "图片已可用于以图搜物。",
+    "formError": "请检查：标题至少 5 个字，价格大于 0，原价需高于现价。"
   },
   "admin": {
     "title": "店铺审核",
@@ -304,7 +311,7 @@
     "order": "订单",
     "total": "合计",
     "pay": "去付款",
-    "details": "查看付款",
+    "details": "查看详情",
     "status": {
       "pending_payment": "待付款",
       "paid": "已付款 · 备货中",
@@ -386,5 +393,109 @@
     "yourPhoto": "您的图片",
     "tips": "提示：只拍商品，光线充足。",
     "textSearch": "或按名称搜索"
+  },
+  "auth2": {
+    "forgot": "忘记密码？",
+    "resetTitle": "找回密码",
+    "resetIntro": "请输入账户邮箱，我们会发送重设密码的链接。",
+    "send": "发送链接",
+    "sent": "如果该邮箱已注册，我们已发送链接，请查收。",
+    "newTitle": "设置新密码",
+    "newPassword": "新密码（至少 8 位）",
+    "save": "保存密码",
+    "saved": "密码已修改，请登录。",
+    "error": "操作失败，请重新获取链接。",
+    "email": "邮箱"
+  },
+  "notif": {
+    "title": "通知",
+    "empty": "暂无通知。",
+    "markAll": "全部标为已读"
+  },
+  "fav": {
+    "title": "收藏",
+    "empty": "还没有收藏商品。点击商品上的爱心即可收藏。",
+    "add": "加入收藏",
+    "remove": "取消收藏",
+    "login": "登录后可收藏商品。"
+  },
+  "reviews": {
+    "title": "商品评价",
+    "none": "该商品暂无评价。",
+    "count": "{count, plural, other {# 条评价}}",
+    "write": "评价商品",
+    "rating": "评分",
+    "comment": "评论（可选）",
+    "send": "提交评价",
+    "thanks": "感谢您的评价！",
+    "stars": "{n} 星（满分 5 星）"
+  },
+  "store": {
+    "see": "查看店铺",
+    "products": "店铺商品",
+    "verified": "认证店铺",
+    "since": "{date} 入驻 Ei",
+    "rating": "信誉",
+    "empty": "该店铺暂无已发布商品。"
+  },
+  "order": {
+    "title": "订单 {number}",
+    "back": "我的订单",
+    "items": "商品",
+    "address": "配送",
+    "pickup": "到店自提",
+    "payment": "支付",
+    "gpo": "Multicaixa Express",
+    "reference": "参考号",
+    "products": "商品",
+    "ship": "配送",
+    "total": "合计",
+    "free": "免费",
+    "cancel": "取消订单",
+    "cancelConfirm": "确定取消此订单？库存将退回店铺。",
+    "cancelled": "订单已取消。",
+    "pay": "立即付款",
+    "steps": {
+      "placed": "已下单",
+      "paid": "付款成功",
+      "ready": "店铺已备货",
+      "collected": "配送中",
+      "delivered": "已送达"
+    },
+    "store": "店铺",
+    "detail": "查看详情"
+  },
+  "answers": {
+    "title": "顾客提问",
+    "empty": "没有待回答的提问。",
+    "answer": "回答",
+    "placeholder": "输入回答…",
+    "answered": "已回答"
+  },
+  "edit": {
+    "title": "编辑商品",
+    "save": "保存修改",
+    "saved": "商品已更新。",
+    "status": "状态",
+    "active": "在售",
+    "paused": "已暂停",
+    "edit": "编辑"
+  },
+  "account": {
+    "title": "我的账户",
+    "profile": "个人信息",
+    "name": "姓名",
+    "phone": "手机",
+    "save": "保存",
+    "saved": "已保存。",
+    "addresses": "收货地址",
+    "addAddress": "添加地址",
+    "label": "地址名称（如：家）",
+    "default": "默认地址",
+    "makeDefault": "设为默认",
+    "delete": "删除",
+    "noAddresses": "暂无保存的地址。",
+    "links": "快捷入口",
+    "saveAddress": "将此地址保存到我的账户"
   }
 }

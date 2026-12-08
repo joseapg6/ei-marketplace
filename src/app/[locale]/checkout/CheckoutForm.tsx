@@ -8,7 +8,10 @@ import { placeOrder, type CheckoutState } from './actions';
 type Item = { id: string; name: string; qty: number; price: number; img: string; bulky: boolean; sellerId: string };
 type Settings = { moto: number; car: number; freeFrom: number };
 
-export function CheckoutForm({ items, settings, provinces }: { items: Item[]; settings: Settings; provinces: readonly string[] }) {
+type Addr = { province: string; municipality: string; street: string; landmark: string | null; recipient: string; phone: string | null };
+
+export function CheckoutForm({ items, settings, provinces, address }: { items: Item[]; settings: Settings; provinces: readonly string[]; address: Addr | null }) {
+  const ta = useTranslations('account');
   const t = useTranslations('checkout');
   const [state, action, pending] = useActionState<CheckoutState, FormData>(placeOrder, {});
   const anyBulky = items.some((i) => i.bulky);
@@ -39,12 +42,13 @@ export function CheckoutForm({ items, settings, provinces }: { items: Item[]; se
           <section className="card flex flex-col gap-3.5 p-6">
             <h2 className="text-lg font-semibold">1. {t('address')}</h2>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3.5">
-              <label className="field">{t('province')}<select name="province" defaultValue="Luanda">{provinces.map((p) => <option key={p}>{p}</option>)}</select></label>
-              <label className="field">{t('municipality')}<input name="municipality" required autoComplete="address-level2" /></label>
-              <label className="field">{t('street')}<input name="street" required autoComplete="street-address" /></label>
-              <label className="field">{t('landmark')}<input name="landmark" /></label>
-              <label className="field">{t('recipient')}<input name="recipient" required autoComplete="name" /></label>
+              <label className="field">{t('province')}<select name="province" defaultValue={address?.province ?? 'Luanda'}>{provinces.map((p) => <option key={p}>{p}</option>)}</select></label>
+              <label className="field">{t('municipality')}<input name="municipality" required autoComplete="address-level2" defaultValue={address?.municipality ?? ''} /></label>
+              <label className="field">{t('street')}<input name="street" required autoComplete="street-address" defaultValue={address?.street ?? ''} /></label>
+              <label className="field">{t('landmark')}<input name="landmark" defaultValue={address?.landmark ?? ''} /></label>
+              <label className="field">{t('recipient')}<input name="recipient" required autoComplete="name" defaultValue={address?.recipient ?? ''} /></label>
             </div>
+            {!address && <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="save_address" defaultChecked className="accent-ei-blue" /> {ta('saveAddress')}</label>}
           </section>
         )}
 
@@ -77,7 +81,7 @@ export function CheckoutForm({ items, settings, provinces }: { items: Item[]; se
             <label className="field max-w-[320px]">{t('phone')}
               <span className="flex overflow-hidden rounded-md border border-neutral-400">
                 <span className="bg-neutral-100 px-3 py-3 text-[15px] text-neutral-700">+244</span>
-                <input name="phone" inputMode="numeric" pattern="9[0-9]{8}" maxLength={9} required placeholder="9XX XXX XXX" className="min-w-0 flex-1 !border-0 !outline-none" />
+                <input name="phone" inputMode="numeric" pattern="9[0-9]{8}" maxLength={9} required placeholder="9XX XXX XXX" defaultValue={address?.phone ?? ''} className="min-w-0 flex-1 !border-0 !outline-none" />
               </span>
               <span className="text-xs text-neutral-500">{t('phoneHelp')}</span>
             </label>

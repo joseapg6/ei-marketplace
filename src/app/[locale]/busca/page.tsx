@@ -7,7 +7,7 @@ import type { Locale } from '@/i18n/routing';
 
 export const metadata = { title: 'Busca' };
 
-type SP = { q?: string; sort?: string; free?: string; cond?: string; cat?: string };
+type SP = { q?: string; sort?: string; cond?: string; cat?: string; min?: string; max?: string };
 
 export default async function SearchPage({ params, searchParams }: { params: Promise<{ locale: Locale }>; searchParams: Promise<SP> }) {
   const { locale } = await params;
@@ -20,7 +20,10 @@ export default async function SearchPage({ params, searchParams }: { params: Pro
   const sort: Sort = sp.sort === 'low' || sp.sort === 'high' ? sp.sort : 'relevant';
   const condition = sp.cond === 'new' || sp.cond === 'used' ? sp.cond : undefined;
   const cat = sp.cat && /^[a-z-]{2,40}$/.test(sp.cat) ? sp.cat : undefined;
-  const results = await searchProducts(locale, { q, sort, condition, category: cat });
+  const price = (v?: string) => { const n = Number(String(v ?? '').replace(/\D/g, '')); return n > 0 ? n : undefined; };
+  const minPrice = price(sp.min);
+  const maxPrice = price(sp.max);
+  const results = await searchProducts(locale, { q, sort, condition, category: cat, minPrice, maxPrice });
 
   return (
     <>
@@ -53,6 +56,13 @@ export default async function SearchPage({ params, searchParams }: { params: Pro
               <option value="high">{t('high')}</option>
             </select>
           </label>
+          <fieldset className="flex flex-col gap-2">
+            <legend className="mb-1 font-semibold">{t('price')} (Kz)</legend>
+            <div className="flex gap-2">
+              <label className="field min-w-0 flex-1 text-xs">{t('minPrice')}<input name="min" inputMode="numeric" defaultValue={minPrice ?? ''} /></label>
+              <label className="field min-w-0 flex-1 text-xs">{t('maxPrice')}<input name="max" inputMode="numeric" defaultValue={maxPrice ?? ''} /></label>
+            </div>
+          </fieldset>
           <button type="submit" className="btn-primary">{t('apply')}</button>
         </form>
 

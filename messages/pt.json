@@ -17,7 +17,11 @@
     "logout": "Sair",
     "cart": "Carrinho",
     "lang": "Idioma",
-    "photoSearch": "Buscar por foto"
+    "photoSearch": "Buscar por foto",
+    "notif": "Notificações",
+    "account": "Minha conta",
+    "favorites": "Favoritos",
+    "questions": "Perguntas"
   },
   "footer": {
     "terms": "Termos e condições",
@@ -65,7 +69,9 @@
     "freeOnly": "Frete grátis",
     "condition": "Condição",
     "price": "Preço",
-    "apply": "Aplicar"
+    "apply": "Aplicar",
+    "minPrice": "Mínimo",
+    "maxPrice": "Máximo"
   },
   "product": {
     "back": "Voltar à lista",
@@ -222,7 +228,8 @@
     "goDocs": "Documentos",
     "bulky": "Artigo de grande volume (entrega só de carro)",
     "photosIndexing": "A preparar as fotos para a busca por imagem…",
-    "photosReady": "Fotos prontas para a busca por imagem."
+    "photosReady": "Fotos prontas para a busca por imagem.",
+    "formError": "Verifique os campos: título com pelo menos 5 letras, preço maior que zero e preço anterior maior que o atual."
   },
   "admin": {
     "title": "Aprovação de lojas",
@@ -304,7 +311,7 @@
     "order": "Pedido",
     "total": "Total",
     "pay": "Pagar",
-    "details": "Ver pagamento",
+    "details": "Ver detalhe",
     "status": {
       "pending_payment": "A aguardar pagamento",
       "paid": "Pago · em preparação",
@@ -386,5 +393,109 @@
     "yourPhoto": "A sua foto",
     "tips": "Dica: fotografe só o produto, com boa luz.",
     "textSearch": "Ou procure por nome"
+  },
+  "auth2": {
+    "forgot": "Esqueceu a senha?",
+    "resetTitle": "Recuperar senha",
+    "resetIntro": "Indique o e-mail da sua conta. Enviamos um link para criar uma nova senha.",
+    "send": "Enviar link",
+    "sent": "Se existir uma conta com este e-mail, enviámos o link. Veja a sua caixa de entrada.",
+    "newTitle": "Criar nova senha",
+    "newPassword": "Nova senha (mínimo 8 caracteres)",
+    "save": "Guardar senha",
+    "saved": "Senha alterada. Já pode entrar.",
+    "error": "Não foi possível concluir. Peça um novo link.",
+    "email": "E-mail"
+  },
+  "notif": {
+    "title": "Notificações",
+    "empty": "Sem notificações por agora.",
+    "markAll": "Marcar todas como lidas"
+  },
+  "fav": {
+    "title": "Favoritos",
+    "empty": "Ainda não guardou produtos. Toque no coração de um produto para o guardar aqui.",
+    "add": "Adicionar aos favoritos",
+    "remove": "Remover dos favoritos",
+    "login": "Entre para guardar favoritos."
+  },
+  "reviews": {
+    "title": "Opiniões sobre o produto",
+    "none": "Este produto ainda não tem opiniões.",
+    "count": "{count, plural, one {# opinião} other {# opiniões}}",
+    "write": "Avaliar produto",
+    "rating": "Nota",
+    "comment": "Comentário (opcional)",
+    "send": "Enviar avaliação",
+    "thanks": "Obrigado pela sua avaliação!",
+    "stars": "{n} de 5 estrelas"
+  },
+  "store": {
+    "see": "Ver loja",
+    "products": "Produtos da loja",
+    "verified": "Loja verificada",
+    "since": "No Ei desde {date}",
+    "rating": "Reputação",
+    "empty": "Esta loja ainda não tem produtos publicados."
+  },
+  "order": {
+    "title": "Pedido {number}",
+    "back": "As minhas compras",
+    "items": "Produtos",
+    "address": "Entrega",
+    "pickup": "Retirar na loja",
+    "payment": "Pagamento",
+    "gpo": "Multicaixa Express",
+    "reference": "Referência",
+    "products": "Produtos",
+    "ship": "Entrega",
+    "total": "Total",
+    "free": "Grátis",
+    "cancel": "Cancelar pedido",
+    "cancelConfirm": "Cancelar este pedido? O stock volta para a loja.",
+    "cancelled": "Pedido cancelado.",
+    "pay": "Pagar agora",
+    "steps": {
+      "placed": "Pedido feito",
+      "paid": "Pagamento confirmado",
+      "ready": "Pronto na loja",
+      "collected": "A caminho",
+      "delivered": "Entregue"
+    },
+    "store": "Loja",
+    "detail": "Ver detalhe"
+  },
+  "answers": {
+    "title": "Perguntas dos clientes",
+    "empty": "Não há perguntas por responder.",
+    "answer": "Responder",
+    "placeholder": "Escreva a resposta…",
+    "answered": "Respondidas"
+  },
+  "edit": {
+    "title": "Editar anúncio",
+    "save": "Guardar alterações",
+    "saved": "Anúncio atualizado.",
+    "status": "Estado",
+    "active": "Ativo",
+    "paused": "Pausado",
+    "edit": "Editar"
+  },
+  "account": {
+    "title": "Minha conta",
+    "profile": "Dados pessoais",
+    "name": "Nome completo",
+    "phone": "Telemóvel",
+    "save": "Guardar",
+    "saved": "Dados guardados.",
+    "addresses": "Endereços",
+    "addAddress": "Adicionar endereço",
+    "label": "Nome do endereço (ex.: Casa)",
+    "default": "Endereço principal",
+    "makeDefault": "Tornar principal",
+    "delete": "Excluir",
+    "noAddresses": "Ainda não tem endereços guardados.",
+    "links": "Atalhos",
+    "saveAddress": "Guardar este endereço na minha conta"
   }
 }

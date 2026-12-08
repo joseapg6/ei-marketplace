@@ -79,7 +79,7 @@ export async function listActive(locale: Locale, limit = 12): Promise<ProductCar
 
 export async function searchProducts(
   locale: Locale,
-  opts: { q?: string; sort?: Sort; condition?: 'new' | 'used'; category?: string; limit?: number },
+  opts: { q?: string; sort?: Sort; condition?: 'new' | 'used'; category?: string; minPrice?: number; maxPrice?: number; limit?: number },
 ): Promise<ProductCard[]> {
   const supabase = await createClient();
   let query = supabase.from('products').select(SELECT_CARD).eq('status', 'active');
@@ -90,6 +90,8 @@ export async function searchProducts(
     if (cat) query = query.eq('category_id', cat.id);
   }
   if (opts.condition) query = query.eq('condition', opts.condition);
+  if (opts.minPrice) query = query.gte('price_kz', opts.minPrice);
+  if (opts.maxPrice) query = query.lte('price_kz', opts.maxPrice);
   if (opts.sort === 'low') query = query.order('price_kz', { ascending: true });
   else if (opts.sort === 'high') query = query.order('price_kz', { ascending: false });
   else query = query.order('sold_count', { ascending: false });

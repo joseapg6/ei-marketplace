@@ -32,9 +32,14 @@ export async function Header({ query = '', variant = 'full' }: { query?: string;
   const { data: { user } } = await supabase.auth.getUser();
 
   let cartCount = 0;
+  let unread = 0;
   if (user) {
-    const { data } = await supabase.from('cart_items').select('qty');
+    const [{ data }, { count }] = await Promise.all([
+      supabase.from('cart_items').select('qty'),
+      supabase.from('notifications').select('id', { count: 'exact', head: true }).is('read_at', null),
+    ]);
     cartCount = (data ?? []).reduce((a, r) => a + (r.qty as number), 0);
+    unread = count ?? 0;
   }
 
   return (
@@ -65,6 +70,9 @@ export async function Header({ query = '', variant = 'full' }: { query?: string;
           <div className="flex items-center gap-4">
             {user ? (
               <>
+                <Link href="/conta">{t('account')}</Link>
+                <Link href="/pedidos">{t('orders')}</Link>
+                <Link href="/favoritos">{t('favorites')}</Link>
                 <Link href="/vender/anuncios">{t('myListings')}</Link>
                 <form action={signOut}><button type="submit" className="text-sm text-ei-ink">{t('logout')}</button></form>
               </>
@@ -73,6 +81,12 @@ export async function Header({ query = '', variant = 'full' }: { query?: string;
                 <Link href="/cadastro">{t('signup')}</Link>
                 <Link href="/entrar">{t('login')}</Link>
               </>
+            )}
+            {user && (
+              <Link href="/notificacoes" aria-label={`${t('notif')} (${unread})`} className="relative flex items-center">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.9 1.9 0 003.4 0" /></svg>
+                {unread > 0 && <span className="absolute -right-2 -top-1.5 rounded-full bg-[#E5243B] px-1.5 text-[11px] font-bold text-white">{unread > 9 ? '9+' : unread}</span>}
+              </Link>
             )}
             <Link href="/carrinho" aria-label={`${t('cart')} (${cartCount})`} className="flex items-center gap-0.5">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 4h2l2.4 11h11L21 7H6.2" /><circle cx="9" cy="20" r="1.5" /><circle cx="18" cy="20" r="1.5" /></svg>

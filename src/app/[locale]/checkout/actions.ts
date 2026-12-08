@@ -34,6 +34,11 @@ export async function placeOrder(_prev: CheckoutState, formData: FormData): Prom
     return { error: code };
   }
 
+  if (formData.get('save_address') === 'on' && shipping !== 'pickup') {
+    const { error: aErr } = await supabase.from('addresses').insert({ user_id: user!.id, ...address, landmark: address.landmark || null, phone: /^9\d{8}$/.test(phone) ? phone : null, is_default: true });
+    if (aErr) console.error('[checkout.saveAddress]', aErr.message);
+  }
+
   try {
     await startPayment(supabase, orderId as string);
   } catch (e) {
