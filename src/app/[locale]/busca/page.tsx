@@ -56,11 +56,11 @@ export default async function SearchPage({ params, searchParams }: { params: Pro
               <option value="high">{t('high')}</option>
             </select>
           </label>
-          <fieldset className="flex flex-col gap-2">
+          <fieldset className="flex min-w-0 flex-col gap-2">
             <legend className="mb-1 font-semibold">{t('price')} (Kz)</legend>
             <div className="flex gap-2">
-              <label className="field min-w-0 flex-1 text-xs">{t('minPrice')}<input name="min" inputMode="numeric" defaultValue={minPrice ?? ''} /></label>
-              <label className="field min-w-0 flex-1 text-xs">{t('maxPrice')}<input name="max" inputMode="numeric" defaultValue={maxPrice ?? ''} /></label>
+              <label className="field min-w-0 flex-1 text-xs">{t('minPrice')}<input name="min" inputMode="numeric" className="w-full min-w-0" defaultValue={minPrice ?? ''} /></label>
+              <label className="field min-w-0 flex-1 text-xs">{t('maxPrice')}<input name="max" inputMode="numeric" className="w-full min-w-0" defaultValue={maxPrice ?? ''} /></label>
             </div>
           </fieldset>
           <button type="submit" className="btn-primary">{t('apply')}</button>
