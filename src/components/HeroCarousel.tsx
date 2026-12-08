@@ -123,12 +123,12 @@ function Delivery({ s, labels }: { s: HeroSlide; labels: HeroLabels }) {
         <path d={route} fill="none" stroke="#2D3277" strokeWidth="5" strokeLinecap="round" strokeDasharray="1 12" opacity=".25" />
         <path data-a="draw" d={route} fill="none" stroke="#3483FA" strokeWidth="5" strokeLinecap="round" style={css({ '--len': 460, '--d': '.3s', '--t': '1.8s' })} />
         <g transform="translate(70 250)"><circle r="16" fill="#2D3277" /><path d="M-7 -2 h14 v8 h-14z M-8 -2 l3 -6 h10 l3 6" fill="none" stroke="#FFE600" strokeWidth="2" strokeLinejoin="round" /></g>
+        <g data-a="ride" style={css({ offsetPath: `path('${route}')`, '--d': '.3s' })}>
+          <circle r="11" fill="#FFE600" stroke="#2D3277" strokeWidth="3" />
+        </g>
         <g data-a="pop" style={css({ '--d': '2s', transformBox: 'fill-box', transformOrigin: 'center' })}>
           <circle cx="420" cy="80" r="18" fill="#00A650" />
           <path d="M412 81 l6 6 l10 -12" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        </g>
-        <g data-a="ride" style={css({ offsetPath: `path('${route}')`, '--d': '.3s' })}>
-          <circle r="11" fill="#FFE600" stroke="#2D3277" strokeWidth="3" />
         </g>
         <text x="70" y="290" textAnchor="middle" fontSize="13" fontWeight="600" fill="#2D3277">{labels.store}</text>
         <text x="420" y="120" textAnchor="middle" fontSize="13" fontWeight="600" fill="#2D3277">{labels.home}</text>
@@ -155,8 +155,8 @@ function Payment({ labels, active }: { labels: HeroLabels; active: boolean }) {
   }, [active, labels.amount]);
   const kz = new Intl.NumberFormat('pt-AO').format(amount).replace(/\s/g, '.');
   return (
-    <div className="absolute inset-0 flex items-center justify-center">
-      <div className="absolute size-[340px] rounded-full bg-[#FFEE6B] md:size-[420px]" aria-hidden="true" />
+    <div className="absolute inset-0 flex items-center justify-center md:justify-start md:pl-[16%]">
+      <div className="absolute left-1/2 size-[340px] -translate-x-1/2 rounded-full bg-[#FFEE6B] md:left-[30%] md:size-[420px]" aria-hidden="true" />
       <div data-a="up" className="relative flex h-[190px] w-[120px] flex-col items-center gap-2 rounded-[22px] border-[5px] border-ei-navy bg-white px-3 pt-6 shadow-xl md:h-[280px] md:w-[170px] md:gap-3 md:pt-9" style={css({ '--d': '.1s' })}>
         <span className="absolute top-2 h-1.5 w-10 rounded-full bg-neutral-200" aria-hidden="true" />
         <span className="text-[10px] font-semibold text-neutral-500 md:text-xs">{labels.payWith}</span>
@@ -167,7 +167,7 @@ function Payment({ labels, active }: { labels: HeroLabels; active: boolean }) {
         </svg>
         <span data-a="up" className="text-[11px] font-semibold text-ei-green md:text-sm" style={css({ '--d': '2.4s' })}>{labels.paid}</span>
       </div>
-      <div data-a="drop" className="absolute left-1/2 top-3 flex w-[230px] -translate-x-1/2 items-center gap-2 rounded-xl bg-white/95 px-3 py-2 shadow-lg md:top-6 md:w-[270px]" style={css({ '--d': '2.6s' })}>
+      <div data-a="drop" className="absolute right-6 top-10 hidden w-[250px] items-center gap-2 rounded-xl bg-white px-3 py-2.5 shadow-lg md:flex lg:right-10" style={css({ '--d': '2.6s' })}>
         <span className="rounded-md bg-ei-navy px-1.5 font-['Space_Grotesk',sans-serif] text-sm font-bold text-ei-yellow">Ei</span>
         <span className="text-xs text-ei-ink md:text-[13px]">{labels.orderPaid}</span>
       </div>
