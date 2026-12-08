@@ -1,3 +1,5 @@
+import { CategoryCarousel } from '@/components/CategoryCarousel';
+import { CAROUSEL_PAGES, CATEGORY_ICONS } from '@/lib/categories';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import { Header } from '@/components/Header';
@@ -46,16 +48,17 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
           </div>
         </section>
 
-        <section className="mx-auto flex w-[calc(100%-48px)] max-w-[1200px] flex-col gap-3.5">
-          <h2 className="text-[22px] font-semibold">{t('cats')}</h2>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-px overflow-hidden rounded-md bg-neutral-200">
-            {(cats ?? []).map((c) => (
-              <Link key={c.slug} href={`/busca?cat=${c.slug}`} className="bg-white px-3 py-5 text-center text-sm text-ei-ink no-underline">
-                {locale === 'zh' ? c.name_zh : c.name_pt}
-              </Link>
-            ))}
-          </div>
-        </section>
+        <CategoryCarousel
+          title={t('cats')}
+          allLabel={t('allCats')}
+          prevLabel={t('prev')}
+          nextLabel={t('next')}
+          pages={CAROUSEL_PAGES.map((page) => page.map((slug) => {
+            if (slug === 'mais') return { slug, name: t('moreCats'), icon: CATEGORY_ICONS.mais, href: '/categorias' };
+            const c = (cats ?? []).find((x) => x.slug === slug);
+            return { slug, name: c ? (locale === 'zh' ? c.name_zh : c.name_pt) : slug, icon: CATEGORY_ICONS[slug], href: `/busca?cat=${slug}` };
+          }))}
+        />
 
         <section className="mx-auto grid w-[calc(100%-48px)] max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-3.5">
           {(['1', '2', '3'] as const).map((k) => (

@@ -57,7 +57,11 @@
     "trust2t": "Entrega em Luanda",
     "trust2d": "Moto Kz 7.000 · carro Kz 30.000 · grátis em compras a partir de Kz 300.000.",
     "trust3t": "Segurança, do início ao fim",
-    "trust3d": "Lojas verificadas, com NIF e documentos analisados pelo Ei."
+    "trust3d": "Lojas verificadas, com NIF e documentos analisados pelo Ei.",
+    "allCats": "Mostrar todas as categorias",
+    "moreCats": "Mais Categorias",
+    "prev": "Anterior",
+    "next": "Seguinte"
   },
   "search": {
     "results": "{count, plural, =0 {Nenhum resultado} one {# resultado} other {# resultados}}",

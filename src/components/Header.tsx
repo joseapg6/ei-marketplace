@@ -62,7 +62,7 @@ export async function Header({ query = '', variant = 'full' }: { query?: string;
         <div className="flex flex-wrap items-center justify-between gap-3 text-sm [&_a]:text-ei-ink">
           <span className="flex flex-col leading-tight"><span className="text-xs text-neutral-600">{t('sendTo')}</span><span>Luanda</span></span>
           <nav aria-label="Menu" className="flex flex-wrap gap-4">
-            <Link href="/busca">{t('cats')}</Link>
+            <Link href="/categorias">{t('cats')}</Link>
             <Link href="/busca?sort=low">{t('deals')}</Link>
             <Link href="/vender">{t('sell')}</Link>
             <Link href="/busca">{t('help')}</Link>
