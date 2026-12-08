@@ -25,7 +25,14 @@
     },
     "plugins": [
       "expo-router",
-      "expo-localization"
+      "expo-localization",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "O Ei usa as suas fotos para procurar produtos parecidos. / Ei \u4f7f\u7528\u60a8\u7684\u7167\u7247\u67e5\u627e\u76f8\u4f3c\u5546\u54c1\u3002",
+          "cameraPermission": "O Ei usa a c\u00e2mara para procurar produtos por foto. / Ei \u4f7f\u7528\u76f8\u673a\u4ee5\u56fe\u641c\u7269\u3002"
+        }
+      ]
     ],
     "scheme": "ei",
     "experiments": {

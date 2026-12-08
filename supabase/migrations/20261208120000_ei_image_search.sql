@@ -10,7 +10,7 @@ create index product_images_embedding_idx on public.product_images
   using hnsw (embedding extensions.vector_cosine_ops) where embedding is not null;
 
 -- Search: nearest images among active products, best image per product.
-create or replace function public.search_products_by_image(p_embedding extensions.vector(512), p_limit int default 24, p_min_similarity double precision default 0.55)
+create or replace function public.search_products_by_image(p_embedding extensions.vector(512), p_limit int default 24, p_min_similarity double precision default 0.6)
 returns table (product_id uuid, similarity double precision)
 language sql stable security invoker set search_path = '' as $$
   with nn as (

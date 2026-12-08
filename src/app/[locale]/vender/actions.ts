@@ -192,7 +192,7 @@ export async function createProduct(formData: FormData) {
     const { error: upErr } = await supabase.storage.from('product-images').upload(path, file, { contentType: file.type, upsert: false });
     if (upErr) { console.error('[createProduct.upload]', upErr.message); continue; }
     const emb = embeddings[files.indexOf(file)] ?? null;
-    await supabase.from('product_images').insert({ product_id: product!.id, storage_path: path, position: pos, ...(emb ? { embedding: JSON.stringify(emb), embedding_model: 'Xenova/mobileclip_s0' } : {}) });
+    await supabase.from('product_images').insert({ product_id: product!.id, storage_path: path, position: pos, ...(emb ? { embedding: JSON.stringify(emb), embedding_model: 'Xenova/mobileclip_s0:fp16' } : {}) });
     pos++;
   }
 

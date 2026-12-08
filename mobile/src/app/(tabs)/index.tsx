@@ -34,7 +34,7 @@ export default function Home() {
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           <Link href="/mais" accessibilityLabel={t.tabs.more} style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: C.navy, color: C.yellow, textAlign: 'center', lineHeight: 40, fontWeight: '700', overflow: 'hidden' }}>{(session?.user.email ?? 'E')[0].toUpperCase()}</Link>
           <Pressable onPress={() => router.push('/categorias')} accessibilityRole="search" style={{ flex: 1, height: 42, borderRadius: 21, backgroundColor: C.white, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14 }}>
-            <Ionicons name="search" size={18} color="#737373" /><Text style={{ flex: 1, color: '#737373', fontSize: 15 }}>{t.home.search}</Text><Ionicons name="camera-outline" size={20} color={C.ink} />
+            <Ionicons name="search" size={18} color="#737373" /><Text style={{ flex: 1, color: '#737373', fontSize: 15 }}>{t.home.search}</Text><Pressable onPress={() => router.push('/busca-imagem')} accessibilityRole="button" accessibilityLabel={t.imageSearch.title} hitSlop={10}><Ionicons name="camera-outline" size={22} color={C.ink} /></Pressable>
           </Pressable>
           <Ionicons name="notifications-outline" size={24} color={C.ink} accessibilityLabel="Notificações" />
         </View>

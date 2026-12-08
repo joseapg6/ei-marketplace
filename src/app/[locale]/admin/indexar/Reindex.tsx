@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { createBrowserClient } from '@supabase/ssr';
-import { EMBEDDING_MODEL, embedImage } from '@/lib/visual-search';
+import { EMBEDDING_TAG, embedImage } from '@/lib/visual-search';
 
 /** Computes visual-search vectors for product photos that do not have one yet (photos listed before the feature, or skipped). */
 export function Reindex({ labels }: { labels: { start: string; working: string; done: string; none: string } }) {
@@ -24,7 +24,7 @@ export function Reindex({ labels }: { labels: { start: string; working: string; 
         try {
           const blob = await (await fetch(`${url}/storage/v1/object/public/product-images/${r.storage_path}`)).blob();
           const emb = await embedImage(blob);
-          const { error: e } = await supabase.rpc('admin_set_image_embedding', { p_image: r.id, p_embedding: JSON.stringify(emb), p_model: EMBEDDING_MODEL });
+          const { error: e } = await supabase.rpc('admin_set_image_embedding', { p_image: r.id, p_embedding: JSON.stringify(emb), p_model: EMBEDDING_TAG });
           if (!e) { total++; progressed++; setMsg(`${labels.working} ${total}`); }
         } catch (e) { console.error('[reindex]', r.id, e); }
       }

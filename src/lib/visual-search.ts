@@ -1,12 +1,13 @@
 'use client';
 
 /**
- * Visual search in the browser with Transformers.js + MobileCLIP-S0 (vision encoder, int8, ~12 MB).
+ * Visual search in the browser with Transformers.js + MobileCLIP-S0 (vision encoder, fp16, ~23 MB (int8 lost too much precision in tests)).
  * The library and the model are fetched only when someone uses image search, then cached by the browser.
  * The same function is used to index listing photos and to embed the buyer's photo, so vectors are comparable.
  */
 
 export const EMBEDDING_MODEL = 'Xenova/mobileclip_s0';
+export const EMBEDDING_TAG = 'Xenova/mobileclip_s0:fp16';
 const LIB_URL = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2';
 
 type Tensor = { normalize: () => Tensor; tolist: () => number[][] };
@@ -24,7 +25,7 @@ function load() {
       const tf = (await import(/* webpackIgnore: true */ LIB_URL)) as TF;
       const [processor, model] = await Promise.all([
         tf.AutoProcessor.from_pretrained(EMBEDDING_MODEL),
-        tf.CLIPVisionModelWithProjection.from_pretrained(EMBEDDING_MODEL, { dtype: 'q8' }),
+        tf.CLIPVisionModelWithProjection.from_pretrained(EMBEDDING_MODEL, { dtype: 'fp16' }),
       ]);
       return { processor, model, RawImage: tf.RawImage };
     })().catch((e) => { loading = null; throw e; });

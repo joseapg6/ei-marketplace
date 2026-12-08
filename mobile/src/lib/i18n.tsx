@@ -3,6 +3,7 @@ import { getLocales } from 'expo-localization';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 const pt = {
+  imageSearch: { title: 'Busca por imagem', camera: 'Tirar foto', gallery: 'Escolher da galeria', intro: 'Fotografe o produto ou escolha uma imagem. Mostramos produtos iguais ou parecidos.', denied: 'Sem permissão para usar a câmara ou as fotos.' },
   tabs: { home: 'Início', cats: 'Categorias', cart: 'Carrinho', orders: 'Compras', more: 'Mais' },
   home: { search: 'Buscar no Ei', address: 'Enviar para Luanda', promo: 'Primeira compra com até 40% OFF', icons: ['Ofertas', 'Cupons', 'Lojas', 'Cidade da China', 'Fábricas', 'Mercado'], flash: 'OFERTAS RELÂMPAGO', best: 'MAIS VENDIDO', empty: 'Ainda não há produtos publicados.', addCart: 'Adicionar ao carrinho' },
   ship: { moto: 'Entrega de moto', car: 'Entrega de carro', rule: 'Moto Kz 7.000 · carro Kz 30.000 · grátis acima de Kz 300.000' },
@@ -20,6 +21,7 @@ const pt = {
 type Dict = typeof pt;
 
 const zh: Dict = {
+  imageSearch: { title: '以图搜物', camera: '拍照', gallery: '从相册选择', intro: '拍摄商品或选择图片，我们为您找到相同或相似的商品。', denied: '没有使用相机或相册的权限。' },
   tabs: { home: '首页', cats: '分类', cart: '购物车', orders: '订单', more: '更多' },
   home: { search: '在 Ei 搜索', address: '配送至罗安达', promo: '首单最高立减 40%', icons: ['优惠', '优惠券', '店铺', '中国城', '工厂', '超市'], flash: '限时秒杀', best: '热销', empty: '暂无已发布商品。', addCart: '加入购物车' },
   ship: { moto: '摩托配送', car: '汽车配送', rule: '摩托 Kz 7.000 · 汽车 Kz 30.000 · 满 Kz 300.000 免运费' },

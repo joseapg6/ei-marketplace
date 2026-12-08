@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, useState } from 'react';
-import { FlatList, Text, TextInput, View } from 'react-native';
+import { router } from 'expo-router';
+import { FlatList, Pressable, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ProductCard, s } from '@/components/ui';
 import { useI18n } from '@/lib/i18n';
@@ -27,6 +28,7 @@ export default function Categories() {
         <View style={{ height: 44, borderRadius: 22, backgroundColor: C.white, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, gap: 8 }}>
           <Ionicons name="search" size={18} color="#737373" />
           <TextInput value={q} onChangeText={setQ} placeholder={t.home.search} accessibilityLabel={t.home.search} returnKeyType="search" style={{ flex: 1, fontSize: 15, color: C.ink }} />
+          <Pressable onPress={() => router.push('/busca-imagem')} accessibilityRole="button" accessibilityLabel={t.imageSearch.title} hitSlop={10}><Ionicons name="camera-outline" size={22} color={C.ink} /></Pressable>
         </View>
       </View>
       {q.trim().length >= 2 ? (
