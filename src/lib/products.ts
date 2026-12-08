@@ -157,3 +157,13 @@ export function demoProducts(locale: Locale): ProductCard[] {
     demo: true,
   }));
 }
+
+/** Cards for a list of product ids, keeping the given order (visual search results). */
+export async function getCardsByIds(locale: Locale, ids: string[]): Promise<ProductCard[]> {
+  if (ids.length === 0) return [];
+  const supabase = await createClient();
+  const { data, error } = await supabase.from('products').select(SELECT_CARD).in('id', ids).eq('status', 'active');
+  if (error) console.error('[products.getCardsByIds]', error.message);
+  const byId = new Map(((data ?? []) as unknown as Row[]).map((r) => [r.id, toCard(r, locale)]));
+  return ids.map((id) => byId.get(id)).filter((c): c is ProductCard => Boolean(c));
+}

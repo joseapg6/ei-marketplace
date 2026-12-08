@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 import { Link } from '@/i18n/routing';
 import { createClient } from '@/lib/supabase/server';
 import { LangSwitch } from './LangSwitch';
+import { ImageSearchButton } from './ImageSearchButton';
 import { signOut } from '@/app/[locale]/(auth)/actions';
 
 export async function Header({ query = '', variant = 'full' }: { query?: string; variant?: 'full' | 'simple' }) {
@@ -46,6 +47,7 @@ export async function Header({ query = '', variant = 'full' }: { query?: string;
           <form action={`/${locale}/busca`} role="search" className="flex min-h-10 flex-[1_1_420px] overflow-hidden rounded bg-white shadow-sm">
             <label htmlFor="q" className="sr-only">{t('search')}</label>
             <input id="q" name="q" defaultValue={query} placeholder={t('search')} className="min-w-0 flex-1 px-3.5 text-[15px] outline-none" />
+            <ImageSearchButton />
             <button type="submit" aria-label={t('searchBtn')} className="flex w-12 items-center justify-center border-l border-neutral-200 text-neutral-500">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
             </button>

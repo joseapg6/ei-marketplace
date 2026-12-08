@@ -16,7 +16,8 @@
     "myListings": "我的商品",
     "logout": "退出",
     "cart": "购物车",
-    "lang": "语言"
+    "lang": "语言",
+    "photoSearch": "拍照搜索"
   },
   "footer": {
     "terms": "条款与条件",
@@ -219,7 +220,9 @@
     "draftOnly": "您的店铺尚未获批：商品将保存为草稿，批准后再发布。",
     "editData": "编辑资料",
     "goDocs": "证件",
-    "bulky": "大件商品（仅限汽车配送）"
+    "bulky": "大件商品（仅限汽车配送）",
+    "photosIndexing": "正在为以图搜物处理图片…",
+    "photosReady": "图片已可用于以图搜物。"
   },
   "admin": {
     "title": "店铺审核",
@@ -366,5 +369,22 @@
     "empty": "暂无待处理事项。",
     "pending": "待处理",
     "paid": "已支付"
+  },
+  "imageSearch": {
+    "title": "以图搜物",
+    "intro": "拍照或选择商品图片，我们为您找到相同或相似的商品。",
+    "choose": "选择图片",
+    "camera": "拍照",
+    "another": "换一张图片",
+    "loadingModel": "正在准备以图搜物（仅首次需要）…",
+    "analyzing": "正在分析您的图片…",
+    "searching": "正在查找相似商品…",
+    "results": "{count, plural, =0 {没有相似商品} other {# 件相似商品}}",
+    "empty": "未找到相似商品。请换一张商品清晰、背景简单的图片。",
+    "error": "无法分析图片，请检查网络后重试。",
+    "match": "相似度 {pct}%",
+    "yourPhoto": "您的图片",
+    "tips": "提示：只拍商品，光线充足。",
+    "textSearch": "或按名称搜索"
   }
 }

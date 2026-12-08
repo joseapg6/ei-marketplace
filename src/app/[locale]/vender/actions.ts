@@ -178,6 +178,12 @@ export async function createProduct(formData: FormData) {
   }
 
   const files = formData.getAll('photos').filter((f): f is File => f instanceof File && f.size > 0).slice(0, 10);
+  // Visual-search vectors computed in the seller's browser, one per photo (same order). Optional: admin can re-index.
+  let embeddings: (number[] | null)[] = [];
+  try {
+    const raw = JSON.parse(String(formData.get('photo_embeddings') ?? '[]'));
+    if (Array.isArray(raw)) embeddings = raw.map((e) => (Array.isArray(e) && e.length === 512 && e.every((x) => typeof x === 'number' && Number.isFinite(x)) ? e : null));
+  } catch { embeddings = []; }
   let pos = 0;
   for (const file of files) {
     if (!file.type.startsWith('image/') || file.size > 5 * 1024 * 1024) continue;
@@ -185,7 +191,8 @@ export async function createProduct(formData: FormData) {
     const path = `${user.id}/${product!.id}/${pos}-${crypto.randomUUID()}.${ext}`;
     const { error: upErr } = await supabase.storage.from('product-images').upload(path, file, { contentType: file.type, upsert: false });
     if (upErr) { console.error('[createProduct.upload]', upErr.message); continue; }
-    await supabase.from('product_images').insert({ product_id: product!.id, storage_path: path, position: pos });
+    const emb = embeddings[files.indexOf(file)] ?? null;
+    await supabase.from('product_images').insert({ product_id: product!.id, storage_path: path, position: pos, ...(emb ? { embedding: JSON.stringify(emb), embedding_model: 'Xenova/mobileclip_s0' } : {}) });
     pos++;
   }
 

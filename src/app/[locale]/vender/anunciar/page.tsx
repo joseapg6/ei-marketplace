@@ -1,3 +1,4 @@
+import { PhotosInput } from './PhotosInput';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link, redirect } from '@/i18n/routing';
 import { Header } from '@/components/Header';
@@ -51,7 +52,7 @@ export default async function NewListing({ params, searchParams }: { params: Pro
             </label>
           </section>
           <section className={section}>
-            <label className="field">{t('photos')}<input name="photos" type="file" accept="image/*" multiple /></label>
+            <PhotosInput label={t('photos')} indexing={t('photosIndexing')} ready={t('photosReady')} />
           </section>
           <section className={section}>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">

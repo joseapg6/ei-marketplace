@@ -16,7 +16,8 @@
     "myListings": "Meus anúncios",
     "logout": "Sair",
     "cart": "Carrinho",
-    "lang": "Idioma"
+    "lang": "Idioma",
+    "photoSearch": "Buscar por foto"
   },
   "footer": {
     "terms": "Termos e condições",
@@ -219,7 +220,9 @@
     "draftOnly": "Sua loja ainda não foi aprovada: o anúncio será salvo como rascunho e publicado depois.",
     "editData": "Editar dados",
     "goDocs": "Documentos",
-    "bulky": "Artigo de grande volume (entrega só de carro)"
+    "bulky": "Artigo de grande volume (entrega só de carro)",
+    "photosIndexing": "A preparar as fotos para a busca por imagem…",
+    "photosReady": "Fotos prontas para a busca por imagem."
   },
   "admin": {
     "title": "Aprovação de lojas",
@@ -366,5 +369,22 @@
     "empty": "Nada pendente.",
     "pending": "Pendentes",
     "paid": "Pagos"
+  },
+  "imageSearch": {
+    "title": "Busca por imagem",
+    "intro": "Tire uma foto ou escolha uma imagem do produto. Mostramos produtos iguais ou parecidos.",
+    "choose": "Escolher foto",
+    "camera": "Tirar foto",
+    "another": "Usar outra foto",
+    "loadingModel": "A preparar a busca por imagem (só na primeira vez)…",
+    "analyzing": "A analisar a sua foto…",
+    "searching": "A procurar produtos parecidos…",
+    "results": "{count, plural, =0 {Nenhum produto parecido} one {# produto parecido} other {# produtos parecidos}}",
+    "empty": "Não encontrámos produtos parecidos. Tente outra foto, com o produto bem visível e fundo simples.",
+    "error": "Não foi possível analisar a imagem. Verifique a ligação à internet e tente novamente.",
+    "match": "{pct}% parecido",
+    "yourPhoto": "A sua foto",
+    "tips": "Dica: fotografe só o produto, com boa luz.",
+    "textSearch": "Ou procure por nome"
   }
 }

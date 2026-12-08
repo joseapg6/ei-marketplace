@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Link } from '@/i18n/routing';
 import { Header } from '@/components/Header';
 import { ProductCard } from '@/components/ProductCard';
 import { searchProducts, type Sort } from '@/lib/products';
@@ -14,6 +15,7 @@ export default async function SearchPage({ params, searchParams }: { params: Pro
   const sp = await searchParams;
   const t = await getTranslations('search');
   const tc = await getTranslations('common');
+  const th = await getTranslations('header');
   const q = (sp.q ?? '').slice(0, 120);
   const sort: Sort = sp.sort === 'low' || sp.sort === 'high' ? sp.sort : 'relevant';
   const condition = sp.cond === 'new' || sp.cond === 'used' ? sp.cond : undefined;
@@ -31,6 +33,10 @@ export default async function SearchPage({ params, searchParams }: { params: Pro
             <h1 className="text-[26px] font-semibold capitalize">{q || t('relevant')}</h1>
             <span className="text-sm text-neutral-600">{t('results', { count: results.length })}</span>
           </div>
+          <Link href="/busca/imagem" className="card flex min-h-12 items-center gap-3 px-3.5 text-sm font-semibold text-ei-blue no-underline">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
+            {th('photoSearch')}
+          </Link>
           <fieldset className="flex flex-col gap-2">
             <legend className="mb-1 font-semibold">{t('condition')}</legend>
             {(['', 'new', 'used'] as const).map((c) => (
