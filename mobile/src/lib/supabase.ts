@@ -24,5 +24,6 @@ if (Platform.OS !== 'web') {
 }
 
 export function publicImageUrl(path: string): string {
+  if (/^https?:\/\//.test(path)) return path;
   return `${url}/storage/v1/object/public/product-images/${path}`;
 }

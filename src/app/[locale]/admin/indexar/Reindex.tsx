@@ -22,7 +22,8 @@ export function Reindex({ labels }: { labels: { start: string; working: string; 
       let progressed = 0;
       for (const r of rows) {
         try {
-          const blob = await (await fetch(`${url}/storage/v1/object/public/product-images/${r.storage_path}`)).blob();
+          const src = /^https?:\/\//.test(r.storage_path) ? r.storage_path : `${url}/storage/v1/object/public/product-images/${r.storage_path}`;
+          const blob = await (await fetch(src)).blob();
           const emb = await embedImage(blob);
           const { error: e } = await supabase.rpc('admin_set_image_embedding', { p_image: r.id, p_embedding: JSON.stringify(emb), p_model: EMBEDDING_TAG });
           if (!e) { total++; progressed++; setMsg(`${labels.working} ${total}`); }
