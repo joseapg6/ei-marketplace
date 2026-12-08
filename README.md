@@ -80,3 +80,7 @@ Fluxo:
 App móvel: usa as mesmas RPCs e as rotas `/api/payments/*` com `Authorization: Bearer <jwt>`.
 
 Por confirmar com a AppyPay: endpoint `GET /charges/{id}` usado para validar o webhook, split/sub-merchants e prazos de liquidação.
+
+## Deploy
+
+Hospedado na Vercel (projeto `ei-marketplace`); cada push no `main` publica em produção. Variáveis secretas (`SUPABASE_SERVICE_ROLE_KEY`, `APPYPAY_*`) ficam só nas Environment Variables da Vercel.
