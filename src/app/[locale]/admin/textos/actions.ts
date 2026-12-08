@@ -9,7 +9,7 @@ import pt from '../../../../../messages/pt.json';
 import zh from '../../../../../messages/zh.json';
 
 const BASE = { pt: flatten(pt), zh: flatten(zh) };
-const vars = (s: string) => [...new Set([...s.matchAll(/\{\s*(\w+)/g)].map((m) => m[1]))];
+const vars = (s: string) => [...new Set([...s.matchAll(/\{\s*(\w+)\s*[,}]/g)].map((m) => m[1]))]; // ICU arguments: {name} or {name, plural, …}
 const balanced = (s: string) => { let d = 0; for (const c of s.replace(/'[^']*'/g, '')) { if (c === '{') d++; if (c === '}') d--; if (d < 0) return false; } return d === 0; };
 
 function back(locale: Locale, f: FormData, extra: Record<string, string>) {
