@@ -90,22 +90,28 @@ export function CheckoutForm({ items, settings, provinces, address }: { items: I
         </section>
       </div>
 
-      {/* Summary follows the scroll on desktop so "Pagar" is always visible. */}
-      <aside className="card flex max-w-[380px] flex-[1_1_300px] flex-col gap-3.5 self-start p-6 md:sticky md:top-4">
-        <h2 className="text-lg font-semibold">{t('summary')}</h2>
-        {items.map((i) => (
-          <div key={i.id} className="flex items-center gap-2.5 text-[13px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={i.img} alt="" className="size-11 rounded-md object-cover" />
-            <span className="flex-1">{i.name} <span className="text-neutral-500">× {i.qty}</span></span>
-            <span>{kz(i.qty * i.price)}</span>
-          </div>
-        ))}
-        <div className="flex justify-between border-t border-neutral-100 pt-3"><span>{t('products')}</span><span>{kz(subtotal)}</span></div>
-        <div className="flex justify-between"><span>{t('ship')}</span><span className={`font-semibold ${fee === 0 ? 'text-ei-green' : ''}`}>{fee === 0 ? t('free') : kz(fee)}</span></div>
-        <div className="flex justify-between border-t border-neutral-100 pt-3 text-xl font-semibold"><span>{t('total')}</span><span>{kz(total)}</span></div>
-        <button className="btn-primary hidden md:flex" disabled={pending}>{t('pay')} {kz(total)}</button>
-        <span className="text-center text-xs text-neutral-500">{t('terms')}</span>
+      {/* Desktop: the column is as tall as the form. The list stays at the top; the Total + Pagar block
+          floats at the bottom of the screen while scrolling and rests at the end of the column. */}
+      <aside className="flex max-w-[380px] flex-[1_1_300px] flex-col gap-3 self-stretch">
+        <div className="card flex flex-col gap-3.5 p-6">
+          <h2 className="text-lg font-semibold">{t('summary')}</h2>
+          {items.map((i) => (
+            <div key={i.id} className="flex items-center gap-2.5 text-[13px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={i.img} alt="" className="size-11 rounded-md object-cover" />
+              <span className="flex-1">{i.name} <span className="text-neutral-500">× {i.qty}</span></span>
+              <span>{kz(i.qty * i.price)}</span>
+            </div>
+          ))}
+          <div className="flex justify-between border-t border-neutral-100 pt-3"><span>{t('products')}</span><span>{kz(subtotal)}</span></div>
+          <div className="flex justify-between"><span>{t('ship')}</span><span className={`font-semibold ${fee === 0 ? 'text-ei-green' : ''}`}>{fee === 0 ? t('free') : kz(fee)}</span></div>
+        </div>
+        <div className="flex-1" aria-hidden="true" />
+        <div className="card sticky bottom-4 z-10 hidden flex-col gap-3.5 p-6 shadow-[0_2px_12px_rgba(0,0,0,0.12)] md:flex">
+          <div className="flex justify-between text-xl font-semibold"><span>{t('total')}</span><span>{kz(total)}</span></div>
+          <button className="btn-primary" disabled={pending}>{t('pay')} {kz(total)}</button>
+          <span className="text-center text-xs text-neutral-500">{t('terms')}</span>
+        </div>
       </aside>
       {/* Phones: total and "Pagar" fixed at the bottom of the screen. */}
       <div className="fixed inset-x-0 bottom-0 z-20 flex items-center gap-3 border-t border-neutral-200 bg-white px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 shadow-[0_-2px_8px_rgba(0,0,0,0.08)] md:hidden">
