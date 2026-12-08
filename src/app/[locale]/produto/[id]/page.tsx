@@ -8,6 +8,12 @@ import { createClient } from '@/lib/supabase/server';
 import type { Locale } from '@/i18n/routing';
 import { addToCart, askQuestion, toggleFavorite } from './actions';
 
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale; id: string }> }) {
+  const { locale, id } = await params;
+  const p = await getProduct(locale, id);
+  return p ? { title: p.title, description: `${p.title} — ${kz(p.price)}` } : { title: 'Ei' };
+}
+
 export default async function ProductPage({ params }: { params: Promise<{ locale: Locale; id: string }> }) {
   const { locale, id } = await params;
   setRequestLocale(locale);
