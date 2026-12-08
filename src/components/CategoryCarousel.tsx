@@ -43,9 +43,9 @@ export function CategoryCarousel({ title, allLabel, pages, prevLabel, nextLabel 
           <div key={i} className="grid w-full shrink-0 snap-start grid-cols-2 gap-3 md:grid-cols-4 md:gap-6" aria-roledescription="slide" aria-label={`${i + 1}/${pages.length}`}>
             {cards.map((c, k) => (
               <Link key={`${c.slug}-${k}`} href={c.href} className="flex min-h-[96px] items-stretch overflow-hidden rounded-md border border-neutral-200 bg-white text-ei-ink no-underline hover:shadow-md md:min-h-[124px]">
-                <span className="flex w-[40%] shrink-0 items-center justify-center bg-neutral-100 p-3">
+                <span className="relative w-[40%] shrink-0 overflow-hidden bg-neutral-100">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={c.icon} alt="" loading="lazy" className="size-14 object-contain md:size-[72px]" />
+                  <img src={c.icon} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
                 </span>
                 <span className="flex items-center px-3 text-sm font-semibold leading-snug md:px-5 md:text-[17px]">{c.name}</span>
               </Link>
