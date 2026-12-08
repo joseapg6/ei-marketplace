@@ -33,6 +33,7 @@ export async function Header({ query = '', variant = 'full' }: { query?: string;
 
   let cartCount = 0;
   let unread = 0;
+  let isAdmin = false;
   if (user) {
     const [{ data }, { count }] = await Promise.all([
       supabase.from('cart_items').select('qty'),
@@ -40,6 +41,8 @@ export async function Header({ query = '', variant = 'full' }: { query?: string;
     ]);
     cartCount = (data ?? []).reduce((a, r) => a + (r.qty as number), 0);
     unread = count ?? 0;
+    const { data: adm } = await supabase.from('admins').select('user_id').eq('user_id', user.id).maybeSingle();
+    isAdmin = !!adm;
   }
 
   return (
@@ -70,6 +73,7 @@ export async function Header({ query = '', variant = 'full' }: { query?: string;
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             {user ? (
               <>
+                {isAdmin && <Link href="/admin" className="font-semibold">{t('admin')}</Link>}
                 <Link href="/conta">{t('account')}</Link>
                 <Link href="/pedidos">{t('orders')}</Link>
                 <Link href="/favoritos">{t('favorites')}</Link>

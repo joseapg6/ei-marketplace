@@ -6,6 +6,7 @@ import { Header } from '@/components/Header';
 import { kz } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
 import type { Locale } from '@/i18n/routing';
+import { AdminNav } from '@/components/AdminNav';
 
 export const metadata = { title: 'Operação de pedidos' };
 
@@ -42,7 +43,7 @@ export default async function OpsOrders({ params }: { params: Promise<{ locale: 
     <>
       <Header variant="simple" />
       <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-4 px-6 pb-14 pt-6">
-        <nav className="flex gap-4 text-sm font-semibold"><Link href="/admin/vendedores">Lojas</Link><Link href="/admin/pedidos">{t('orders')}</Link><Link href="/admin/repasses">{t('payouts')}</Link></nav>
+        <AdminNav current="pedidos" />
         <h1 className="text-2xl font-semibold">{t('orders')}</h1>
         <section className="card overflow-x-auto">
           {subs.length === 0 ? <p className="p-8 text-center">{t('empty')}</p> : (

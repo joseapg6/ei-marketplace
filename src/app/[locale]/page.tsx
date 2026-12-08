@@ -1,3 +1,6 @@
+import { HeroCarousel } from '@/components/HeroCarousel';
+import { getLiveSlides } from '@/lib/banners';
+import { getHeroLabels } from '@/lib/hero-labels';
 import { CategoryCarousel } from '@/components/CategoryCarousel';
 import { CAROUSEL_PAGES, CATEGORY_ICONS } from '@/lib/categories';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -15,26 +18,18 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
   const tc = await getTranslations('common');
   const products = await listActive(locale, 10);
   const supabase = await createClient();
-  const { data: cats } = await supabase.from('categories').select('slug,name_pt,name_zh').order('position');
+  const [{ data: cats }, slides, heroLabels] = await Promise.all([
+    supabase.from('categories').select('slug,name_pt,name_zh').order('position'),
+    getLiveSlides(locale),
+    getHeroLabels(),
+  ]);
 
   return (
     <>
       <Header />
       <main className="flex flex-col gap-7 pb-14">
         <section className="bg-gradient-to-b from-ei-yellow via-[#FFF6A8] to-ei-bg px-6 pt-6">
-          <div className="card mx-auto flex max-w-[1200px] flex-wrap items-center overflow-hidden">
-            <div className="flex flex-[1_1_420px] flex-col gap-3.5 px-12 py-10">
-              <span className="text-[13px] font-bold tracking-wide text-ei-blue">{t('heroTag')}</span>
-              <h1 className="text-[40px] font-semibold leading-tight">{t('heroTitle')}</h1>
-              <p className="text-neutral-600">{t('heroSub')}</p>
-              <div className="flex flex-wrap gap-3 pt-1.5">
-                <Link href="/busca" className="btn-primary">{t('heroCta')}</Link>
-                <Link href="/cadastro" className="btn-soft">{t('heroCta2')}</Link>
-              </div>
-            </div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/banner.svg" alt="" className="max-h-80 w-0 min-w-[300px] flex-[1_1_360px] self-stretch object-cover" />
-          </div>
+          <HeroCarousel slides={slides} labels={heroLabels} />
         </section>
 
         <section className="card mx-auto flex w-[calc(100%-48px)] max-w-[1200px] flex-col gap-4 p-5">

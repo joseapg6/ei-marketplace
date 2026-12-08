@@ -32,3 +32,35 @@
 .field input, .field select, .field textarea { border: 1px solid #bfbfbf; border-radius: 6px; padding: 0.7rem 0.8rem; font-size: 15px; color: #333; background: #fff; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--color-ei-blue); outline-offset: 0; }
 }
+
+/* ---------- Home hero carousel ---------- */
+@keyframes hero-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes hero-pop { 0% { opacity: 0; transform: scale(.86) translateY(10px); } 70% { opacity: 1; transform: scale(1.02); } 100% { opacity: 1; transform: none; } }
+@keyframes hero-draw { from { stroke-dashoffset: var(--len, 600); } to { stroke-dashoffset: 0; } }
+@keyframes hero-ride { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes hero-drop { 0% { opacity: 0; transform: translateY(-120%); } 100% { opacity: 1; transform: none; } }
+@keyframes hero-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+@keyframes hero-stamp { 0% { opacity: 0; transform: rotate(-18deg) scale(1.6); } 60% { opacity: 1; transform: rotate(-8deg) scale(.95); } 100% { opacity: 1; transform: rotate(-8deg) scale(1); } }
+@keyframes hero-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes hero-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hero-slide { transition: opacity .5s ease, visibility .5s; }
+.hero-slide:not([data-active='true']) { opacity: 0; visibility: hidden; }
+.hero-slide [data-a] { opacity: 0; }
+.hero-slide[data-active='true'] [data-a='up'] { animation: hero-up .6s cubic-bezier(.2,.7,.2,1) var(--d, 0s) both; }
+.hero-slide[data-active='true'] [data-a='pop'] { animation: hero-pop .7s cubic-bezier(.2,.7,.2,1) var(--d, 0s) both; }
+.hero-slide[data-active='true'] [data-a='drop'] { animation: hero-drop .55s cubic-bezier(.2,.7,.2,1) var(--d, 0s) both; }
+.hero-slide[data-active='true'] [data-a='stamp'] { animation: hero-stamp .6s cubic-bezier(.2,.7,.2,1) var(--d, 0s) both; }
+.hero-slide [data-a='draw'] { opacity: 1; stroke-dasharray: var(--len, 600); stroke-dashoffset: var(--len, 600); }
+.hero-slide[data-active='true'] [data-a='draw'] { animation: hero-draw var(--t, 1.6s) ease-in-out var(--d, 0s) forwards; }
+.hero-slide [data-a='ride'] { opacity: 1; offset-distance: 0%; offset-rotate: 0deg; }
+.hero-slide[data-active='true'] [data-a='ride'] { animation: hero-ride 1.8s ease-in-out var(--d, 0s) forwards; }
+.hero-slide [data-a='grow'] { opacity: 1; transform: scaleY(0); transform-origin: bottom; transform-box: fill-box; }
+.hero-slide[data-active='true'] [data-a='grow'] { animation: hero-grow .7s cubic-bezier(.2,.7,.2,1) var(--d, 0s) forwards; }
+.hero-slide[data-active='true'] [data-a='zoom'] { opacity: 1; animation: hero-zoom 8s ease-out both; }
+.hero-slide [data-a='zoom'] { opacity: 1; }
+.hero-progress { transform-origin: left; animation: hero-progress var(--dur, 7s) linear forwards; }
+.hero-paused .hero-progress { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { transition: none; }
+  .hero-slide [data-a], .hero-slide[data-active='true'] [data-a] { animation: none !important; opacity: 1; transform: none; stroke-dashoffset: 0; offset-distance: 100%; }
+}

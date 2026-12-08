@@ -6,6 +6,7 @@ import { Header } from '@/components/Header';
 import { kz } from '@/lib/format';
 import { createClient } from '@/lib/supabase/server';
 import type { Locale } from '@/i18n/routing';
+import { AdminNav } from '@/components/AdminNav';
 
 export const metadata = { title: 'Repasses às lojas' };
 
@@ -45,7 +46,7 @@ export default async function OpsPayouts({ params }: { params: Promise<{ locale:
     <>
       <Header variant="simple" />
       <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-4 px-6 pb-14 pt-6">
-        <nav className="flex gap-4 text-sm font-semibold"><Link href="/admin/vendedores">Lojas</Link><Link href="/admin/pedidos">{t('orders')}</Link><Link href="/admin/repasses">{t('payouts')}</Link></nav>
+        <AdminNav current="repasses" />
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl font-semibold">{t('payouts')}</h1>
           <form action={createPayouts}><button className="btn-primary">{t('createPayouts')}</button></form>

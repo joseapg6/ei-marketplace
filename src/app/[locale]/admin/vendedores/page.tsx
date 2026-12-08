@@ -5,6 +5,7 @@ import { Header } from '@/components/Header';
 import { createClient } from '@/lib/supabase/server';
 import type { Locale } from '@/i18n/routing';
 import { IconExternal } from '@/components/icons';
+import { AdminNav } from '@/components/AdminNav';
 
 export const metadata = { title: 'Aprovação de lojas' };
 
@@ -58,7 +59,8 @@ export default async function AdminSellers({ params }: { params: Promise<{ local
   return (
     <>
       <Header variant="simple" />
-      <main className="mx-auto flex w-full max-w-[1000px] flex-col gap-4 px-6 pb-14 pt-8">
+      <main className="mx-auto flex w-full max-w-[1000px] flex-col gap-4 px-6 pb-14 pt-6">
+        <AdminNav current="vendedores" />
         <h1 className="text-2xl font-semibold">{t('title')}</h1>
         {pending.length === 0 && <p className="card p-8 text-center text-neutral-600">{t('none')}</p>}
         {pending.map((p) => (
