@@ -93,8 +93,7 @@ export function CheckoutForm({ items, settings, provinces, address }: { items: I
       {/* Desktop: one card (summary + total + Pagar). It floats at the bottom of the screen while
           scrolling and rests at the end of the column, level with the last checkout block. */}
       <aside className="flex max-w-[380px] flex-[1_1_300px] flex-col self-stretch">
-        <div className="hidden flex-1 md:block" aria-hidden="true" />
-        <div className="card flex flex-col gap-3.5 p-6 md:sticky md:bottom-4 md:z-10 md:shadow-[0_2px_12px_rgba(0,0,0,0.12)]">
+        <div className="card flex flex-col gap-3.5 p-6 md:sticky md:top-4 md:z-10 md:shadow-[0_2px_12px_rgba(0,0,0,0.12)]">
           <h2 className="text-lg font-semibold">{t('summary')}</h2>
           <div className="flex max-h-[30vh] flex-col gap-3.5 overflow-y-auto">
             {items.map((i) => (
