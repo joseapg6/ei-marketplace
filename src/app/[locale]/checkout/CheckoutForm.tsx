@@ -34,9 +34,12 @@ export function CheckoutForm({ items, settings, provinces, address }: { items: I
 
   return (
     <form action={action} className="flex w-full flex-wrap items-start gap-5 pb-28 md:pb-0">
-      <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-4">
+      {/* Título e erro ocupam a linha toda, para as duas colunas começarem na mesma altura */}
+      <div className="-mb-1 flex basis-full flex-col gap-4">
         <h1 className="text-[26px] font-semibold">{t('title')}</h1>
         {state.error && <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-700">{t(`errors.${state.error}`)}</p>}
+      </div>
+      <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-4">
 
         {ship !== 'pickup' && (
           <section className="card flex flex-col gap-3.5 p-6">
