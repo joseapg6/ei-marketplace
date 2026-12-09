@@ -1,9 +1,34 @@
 {
   "cli": { "version": ">= 16.0.0", "appVersionSource": "remote" },
   "build": {
-    "development": { "developmentClient": true, "distribution": "internal" },
-    "preview": { "distribution": "internal", "android": { "buildType": "apk" } },
-    "production": { "autoIncrement": true }
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://ybtulzybsquqrhnkxcql.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_xfC-hKq9vL8Kva45BWgnmg_9VfZjbjC",
+        "EXPO_PUBLIC_API_URL": "https://ei-marketplace.vercel.app"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "android": { "buildType": "apk" },
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://ybtulzybsquqrhnkxcql.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_xfC-hKq9vL8Kva45BWgnmg_9VfZjbjC",
+        "EXPO_PUBLIC_API_URL": "https://ei-marketplace.vercel.app"
+      }
+    },
+    "production": {
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://ybtulzybsquqrhnkxcql.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_xfC-hKq9vL8Kva45BWgnmg_9VfZjbjC",
+        "EXPO_PUBLIC_API_URL": "https://ei-marketplace.vercel.app"
+      }
+    }
   },
-  "submit": { "production": {} }
+  "submit": {
+    "production": {}
+  }
 }
