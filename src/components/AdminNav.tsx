@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 
-const ITEMS = ['vendedores', 'pedidos', 'repasses', 'banners', 'textos', 'indexar'] as const;
+const ITEMS = ['vendas', 'vendedores', 'pedidos', 'repasses', 'banners', 'textos', 'indexar'] as const;
 
 /** Navigation shared by every admin page. */
 export async function AdminNav({ current }: { current: (typeof ITEMS)[number] | 'home' }) {

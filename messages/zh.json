@@ -519,7 +519,8 @@
       "repasses": "结算",
       "banners": "横幅与促销",
       "textos": "网站文案",
-      "indexar": "以图搜物"
+      "indexar": "以图搜物",
+      "vendas": "实时销售"
     },
     "home": {
       "title": "管理控制台",
@@ -529,7 +530,8 @@
       "repassesD": "向店铺付款",
       "bannersD": "首页横幅、促销和时间",
       "textosD": "网站全部葡文和中文文案",
-      "indexarD": "为以图搜物准备图片"
+      "indexarD": "为以图搜物准备图片",
+      "vendasD": "财务面板：实时销售、订单和结算"
     },
     "banners": {
       "title": "横幅与促销",
@@ -635,6 +637,51 @@
         "ops": "运营",
         "admin": "店铺审核"
       }
+    },
+    "sales": {
+      "title": "实时销售",
+      "sub": "面向财务团队的实时监控。金额以宽扎计，罗安达时间。",
+      "live": "实时",
+      "paused": "已暂停",
+      "updated": "刚刚更新",
+      "updatedAgo": "{s} 秒前更新",
+      "refresh": "刷新",
+      "pause": "暂停",
+      "resume": "继续",
+      "kpiSalesToday": "今日销售",
+      "kpiRevenueToday": "今日 Ei 收入",
+      "kpiPending": "待支付",
+      "kpiToDeliver": "待配送",
+      "kpiPayouts": "待结算",
+      "kpiGmv30": "销售额（30天）",
+      "kpiRevenue30": "Ei 收入（30天）",
+      "orders": "{n} 笔订单",
+      "ordersValue": "{n} 笔订单共 {v}",
+      "suborders": "{n} 件配送",
+      "commissionShip": "佣金 + 运费",
+      "chartTitle": "近 14 天销售",
+      "chartGmv": "金额（宽扎）",
+      "noData": "该时段暂无销售。",
+      "day": "日期",
+      "status": "按状态统计订单",
+      "topSellers": "销量最高店铺",
+      "recent": "最新订单",
+      "none": "暂无订单。",
+      "store": "店铺",
+      "value": "金额",
+      "order": "订单",
+      "when": "时间",
+      "st_pending_payment": "待支付",
+      "st_paid": "已支付",
+      "st_delivered": "已送达",
+      "st_cancelled": "已取消",
+      "st_expired": "已过期",
+      "st_refunded": "已退款",
+      "info": "此页面仅限管理员。如需让财务团队成员访问，请将其账户添加为管理员。",
+      "ordersCol": "订单数",
+      "tvMode": "大屏模式",
+      "exit": "退出",
+      "tvHint": "用于财务区的电视：打开此页并点击「大屏模式」，或使用以 ?tv=1 结尾的链接。"
     }
   }
 }

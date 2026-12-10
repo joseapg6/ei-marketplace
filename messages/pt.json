@@ -519,7 +519,8 @@
       "repasses": "Repasses",
       "banners": "Banners e promoções",
       "textos": "Textos do site",
-      "indexar": "Busca por imagem"
+      "indexar": "Busca por imagem",
+      "vendas": "Vendas em tempo real"
     },
     "home": {
       "title": "Painel de administração",
@@ -529,7 +530,8 @@
       "repassesD": "Pagamentos às lojas",
       "bannersD": "Banner da página inicial, promoções e datas",
       "textosD": "Todos os textos do site em português e chinês",
-      "indexarD": "Preparar fotos para a busca por imagem"
+      "indexarD": "Preparar fotos para a busca por imagem",
+      "vendasD": "Painel financeiro: vendas, pedidos e repasses ao vivo"
     },
     "banners": {
       "title": "Banners e promoções",
@@ -635,6 +637,51 @@
         "ops": "Operação",
         "admin": "Aprovação de lojas"
       }
+    },
+    "sales": {
+      "title": "Vendas em tempo real",
+      "sub": "Acompanhamento ao vivo para a equipa financeira. Valores em Kz, hora de Luanda.",
+      "live": "Ao vivo",
+      "paused": "Pausado",
+      "updated": "atualizado agora",
+      "updatedAgo": "atualizado há {s}s",
+      "refresh": "Atualizar",
+      "pause": "Pausar",
+      "resume": "Retomar",
+      "kpiSalesToday": "Vendas hoje",
+      "kpiRevenueToday": "Receita Ei hoje",
+      "kpiPending": "Pagamentos pendentes",
+      "kpiToDeliver": "A entregar",
+      "kpiPayouts": "Repasses em aberto",
+      "kpiGmv30": "Vendas (30 dias)",
+      "kpiRevenue30": "Receita Ei (30 dias)",
+      "orders": "{n} pedidos",
+      "ordersValue": "{v} em {n} pedidos",
+      "suborders": "{n} envios",
+      "commissionShip": "comissão + frete",
+      "chartTitle": "Vendas dos últimos 14 dias",
+      "chartGmv": "Valor (Kz)",
+      "noData": "Sem vendas no período.",
+      "day": "Dia",
+      "status": "Pedidos por estado",
+      "topSellers": "Lojas com mais vendas",
+      "recent": "Últimos pedidos",
+      "none": "Ainda não há pedidos.",
+      "store": "Loja",
+      "value": "Valor",
+      "order": "Pedido",
+      "when": "Quando",
+      "st_pending_payment": "Aguardando pagamento",
+      "st_paid": "Pago",
+      "st_delivered": "Entregue",
+      "st_cancelled": "Cancelado",
+      "st_expired": "Expirado",
+      "st_refunded": "Reembolsado",
+      "info": "Esta página é só para administradores. Para dar acesso a alguém da equipa financeira, adicione a conta como administrador.",
+      "ordersCol": "Pedidos",
+      "tvMode": "Modo mural (TV)",
+      "exit": "Sair",
+      "tvHint": "Para a TV da área financeira, abra esta página e clique em «Modo mural», ou use o link que termina em ?tv=1."
     }
   }
 }

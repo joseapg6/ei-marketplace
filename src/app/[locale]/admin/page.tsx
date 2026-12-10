@@ -8,8 +8,9 @@ import type { Locale } from '@/i18n/routing';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Administração' };
 
-const CARDS = ['banners', 'textos', 'vendedores', 'pedidos', 'repasses', 'indexar'] as const;
+const CARDS = ['vendas', 'banners', 'textos', 'vendedores', 'pedidos', 'repasses', 'indexar'] as const;
 const ICONS: Record<(typeof CARDS)[number], string> = {
+  vendas: 'M4 19V5M4 19h16M8 16v-5M12 16V8M16 16v-3',
   banners: 'M3 5h18v11H3zM8 20h8M12 16v4',
   textos: 'M4 6h16M4 12h10M4 18h7',
   vendedores: 'M3 9l1.5-5h15L21 9M4 9v11h16V9M9 20v-6h6v6',
